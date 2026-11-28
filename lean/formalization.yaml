@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for the Palomar registry: Lean 4 proof of
+# "The Matsaev (1971) conjecture is false for every p ≠ 2".
+version: v0.4
+
+project:
+  name: Disproof of Matsaev's (1971) conjecture for every p ≠ 2 and positive quadratic bound
+  description: >-
+    A Lean 4 formalization of Dave Goel's paper "The Matsaev (1971) conjecture is false for every
+    p ≠ 2". For every p ∈ (1, ∞) \ {2}, every B > 1, and every sufficiently small a > 0, the real
+    quadratic P_a(z) = 1 + az − Bz² and a real 2 × 2 scaled-rotation contraction T_ε on ℓ^p_2
+    satisfy ‖P_a(T_ε)‖_p > ‖P_a(S)‖_p, where S is the right shift on ℓ^p(ℕ), refuting Matsaev's
+    1971 conjecture across all p ≠ 2. The key step proves the exact norm identity ‖P_a(S)‖_p =
+    ‖P_a(J)‖_p for small a > 0 via an explicit Bellman function (p > 2) and duality (1 < p < 2),
+    where J is the quarter-turn rotation on ℓ^p_2. In the positive direction, Matsaev's inequality
+    ‖P(T)‖_p ≤ ‖P(S)‖_p is proved for every complex quadratic P(z) = c_0 + c_1 z + c_2 z² with
+    |c_0| = |c_2|, every 1 ≤ p ≤ ∞, and every contraction T on every L^p space, together with an
+    exact 2 × 2 matrix formula for ‖P(S)‖_p and proof that the bound is strictly sharper than the
+    trivial bound ∑ |c_k|.
+  authors:
+    - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+    - Dave Goel
+
+classification:
+  arxiv:
+    - math.FA
+    - math.CA
+  msc2020:
+    - 47A30
+    - 47A60
+    - 47B37
+    - 46E30
+
+sources:
+  - title: The Matsaev (1971) conjecture is false for every p ≠ 2
+    authors:
+      - Dave Goel
+    id: https://doi.org/10.5281/zenodo.23691822
+    type: paper
+    location: Zenodo v2.00 (https://doi.org/10.5281/zenodo.23691822; latest v2.30 https://doi.org/10.5281/zenodo.24290031; all versions https://doi.org/10.5281/zenodo.23691821); Hexagon (https://hexagonmath.org/2611.00547)
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Formalizes version 2.00 of the focused paper (public PDF MD5 506521fb, TeX source MD5
+      a9b3c6be; all-versions DOI https://doi.org/10.5281/zenodo.23691821; latest version 2.30
+      https://doi.org/10.5281/zenodo.24290031; Hexagon https://hexagonmath.org/2611.00547). All
+      mathematical results and proofs are unchanged between versions 2.00 and 2.30. The Apache-2.0
+      licence of this repository applies only to the Lean formalization; the source publication is
+      governed separately by its Zenodo deposit terms and CC BY-SA 4.0 on Hexagon.
+  - title: The Matsaev (1971) conjecture is false for every p ≠ 2, and other miscellanea
+    authors:
+      - Dave Goel
+    id: https://doi.org/10.5281/zenodo.24487485
+    type: paper
+    location: Zenodo v2.10 (https://doi.org/10.5281/zenodo.24487485; all versions https://doi.org/10.5281/zenodo.23691816); Hexagon (https://hexagonmath.org/2611.00548)
+    relationship: background
+    author_endorsement: participated
+    note: >-
+      Companion expanded paper (all-versions DOI https://doi.org/10.5281/zenodo.23691816; latest
+      version 2.10 https://doi.org/10.5281/zenodo.24487485; Hexagon
+      https://hexagonmath.org/2611.00548). Part I coincides with the focused paper formalized here;
+      Part II (explicit numerical counterexamples on [40/39, 40] and further miscellanea) is not
+      formalized in Lean. The Apache-2.0 licence of this repository applies only to the Lean
+      formalization; the source publication is governed separately by its Zenodo deposit terms and
+      CC BY-SA 4.0 on Hexagon.
+  - title: Five problems about invariant subspaces
+    authors:
+      - N. K. Nikol'skii
+    id: Zap. Nauchn. Sem. LOMI 23 (1971), 115–127; English transl. J. Soviet Math. 2 (1974), 441–450
+    type: paper
+    relationship: background
+    note: Problem V states V. I. Matsaev's conjecture.
+  - title: A counterexample to a conjecture of Matsaev
+    authors:
+      - S. W. Drury
+    id: Linear Algebra Appl. 435 (2011), 323–329
+    type: paper
+    relationship: background
+    note: Computer-assisted counterexample for p = 4 (and hence p = 4/3 by duality); not formalized here.
+  - title: On Matsaev's conjecture for contractions on noncommutative L^p-spaces
+    authors:
+      - C. Arhancet
+    id: J. Operator Theory 69 (2013), 387–421 (arXiv:1009.1292)
+    type: paper
+    relationship: background
+    note: Background context (Proposition 6.1 characterizes real polynomials achieving the trivial bound); not formalized here.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The eight compared headline statements cover the paper's full main claims: refutation of
+    Matsaev's conjecture on general complex L^p spaces for every p ∈ (1, ∞) \ {2}
+    (matsaev_conjecture_false_Lp), Theorem A in abstract and explicit scaled-rotation forms for
+    p > 2 and 1 < p < 2 (theorem_A, theorem_A_explicit, theorem_A_explicit_dual), Theorem 3.6
+    (‖P_a(S)‖_p = ‖P_a(J)‖_p on complex spaces, theorem_3_6_complex), Theorem B (Matsaev's
+    inequality for all complex quadratics with |c_0| = |c_2| across 1 ≤ p ≤ ∞, theorem_B),
+    Corollary 5.1 (exact 2 × 2 matrix norm formula for ‖P(S)‖_p, corollary_5_1), and Remark 5.2
+    (strictness over the trivial bound, remark_5_2). In the full library
+    (Matsaev/Paper/Statements.lean), all 76 mapped claims of the focused paper are proved solely
+    from Lean's three standard axioms (propext, Classical.choice, Quot.sound), with no custom
+    axioms, no cited external results, and no computer checks. Part II of the expanded companion
+    paper is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: AI agents prepared and checked the Lean proof under the author's direction.
+
+fidelity:
+  divergences: >-
+    All eight headline statements match the focused paper (version 2.00, unchanged in version 2.30)
+    with no added hypotheses. Minor formalization conventions: (1) the exponent is represented as
+    p : ℝ≥0∞ with [Fact (1 ≤ p)], with p.toReal used in real scalar formulas and p ≠ ⊤ for p < ∞;
+    (2) D_* is defined as sSup of Q over ℝ² \ {0}, and lemma_3_4 / theorem_A_dstar prove it equals
+    max_{0 ≤ t ≤ 1} (t − t^(p−1))/(1 + t^p) > 0; (3) MatsaevConjecture quantifies over measure
+    spaces Ω : Type in universe 0 (the counterexample lives on Fin 2 with counting measure), while
+    theorem_B is universe-polymorphic over (Ω : Type*) and covers the full endpoint range
+    1 ≤ p ≤ ∞ (including p = 1 and p = ⊤); (4) in 17 internal proof steps (documented in
+    lean/AUDIT.md), the Lean proof follows an equivalent alternative argument (e.g., finite Toeplitz
+    truncations in Lemma 2.3 and explicit Taylor/Bregman bounds in Theorem 3.6 and Lemma 3.3),
+    leaving every theorem statement unchanged.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - Google Gemini
+  notes: >-
+    An independent Google Gemini check matched the eight selected headline
+    statements and definitions to version 2.00 of the paper (unchanged in
+    version 2.30) and verified the Lean proofs on this release. All 76
+    declarations covering the paper passed a clean build from empty, an axiom
+    audit (three standard axioms only), and whole-library kernel replay; the
+    eight selected registry targets passed standard and paranoid lake
+    comparator checks (all six kernels, including nanoda).
+
+alignment:
+  namespace: Matsaev.Paper
+  statements:
+    - source: Main disproof (eq. (1), Title / Theorem A)
+      lean: Matsaev.Paper.matsaev_conjecture_false_Lp
+      module: RegistryChallenge
+      status: proved
+      note: Refutes MatsaevConjecture p on general complex L^p(μ) spaces for every p ∈ (1, ∞) \ {2}.
+    - source: Theorem A (complex ℓ^p_2)
+      lean: Matsaev.Paper.theorem_A
+      module: RegistryChallenge
+      status: proved
+      note: For p ∈ (1, ∞) \ {2}, B > 1, and small a > 0, a real 2 × 2 contraction T satisfies ‖P_a(T)‖_p > ‖P_a(S)‖_p.
+    - source: Theorem A, explicit matrix for p > 2
+      lean: Matsaev.Paper.theorem_A_explicit
+      module: RegistryChallenge
+      status: proved
+      note: Explicit scaled rotation T_ε = e^(−ε D_*/2) R_(π/2 + ε/2) violates Matsaev's inequality for small ε > 0.
+    - source: Theorem A, explicit dual matrix for 1 < p < 2
+      lean: Matsaev.Paper.theorem_A_explicit_dual
+      module: RegistryChallenge
+      status: proved
+      note: Transpose (T_ε)^T for the conjugate exponent p' > 2 violates Matsaev's inequality for 1 < p < 2.
+    - source: Theorem 3.6 (complex spaces)
+      lean: Matsaev.Paper.theorem_3_6_complex
+      module: RegistryChallenge
+      status: proved
+      note: Exact shift-equals-rotation norm identity ‖P_a(S)‖_p = ‖P_a(J)‖_p for p ∈ (1, ∞) \ {2}, B > 0, and small a ≥ 0.
+    - source: Theorem B
+      lean: Matsaev.Paper.theorem_B
+      module: RegistryChallenge
+      status: proved
+      note: Matsaev's inequality holds for every complex quadratic with |c_0| = |c_2|, every 1 ≤ p ≤ ∞, and every contraction on every L^p space.
+    - source: Corollary 5.1
+      lean: Matsaev.Paper.corollary_5_1
+      module: RegistryChallenge
+      status: proved
+      note: Exact norm ‖P(S)‖_p = ‖P(ζ̄ J)‖_p = max_{|μ|=1} ‖P(μ J)‖_p for quadratics with |c_0| = |c_2| > 0.
+    - source: Remark 5.2
+      lean: Matsaev.Paper.remark_5_2
+      module: RegistryChallenge
+      status: proved
+      note: For P̃(z) = 1 + αz − z² (α ∈ ℝ \ {0}, 1 < p < ∞), ‖P̃(S)‖_p = ‖2I + αJ‖_p < 2 + |α|, so Theorem B is strictly sharper than the trivial bound.
+
+acknowledgements: Lean 4 and Mathlib, both at v4.35.0.
