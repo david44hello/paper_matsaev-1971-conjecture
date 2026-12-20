@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\W{11}
+\node[left] at (-0.15,1.2) {\footnotesize before this paper};
+\fill[pattern=north east lines, pattern color=gray] (0,1.08) rectangle (\W,1.32);
+\draw (0,1.08) rectangle (\W,1.32);
+\foreach \cx in {0.25,0.75} {\fill[white] (\cx*\W,1.2) circle (0.16); \draw[red,line width=1.6pt] (\cx*\W-0.12,1.08) -- (\cx*\W+0.12,1.32) (\cx*\W-0.12,1.32) -- (\cx*\W+0.12,1.08);}
+\fill[green!60!black] (0.5*\W,1.2) circle (0.11);
+\node[above,red] at (0.25*\W,1.32) {\footnotesize false (Drury)};
+\node[above,red] at (0.75*\W,1.32) {\footnotesize false (Drury)};
+\node[above,green!40!black] at (0.5*\W,1.32) {\footnotesize true (von Neumann)};
+\node[left] at (-0.15,0) {\footnotesize this paper};
+\fill[red!70] (0,-0.12) rectangle (\W,0.12);
+\node[above,red] at (0.25*\W,0.12) {\footnotesize false (Theorem A)};
+\node[above,red] at (0.75*\W,0.12) {\footnotesize false (Theorem A)};
+\foreach \pos/\lab in {0.25/4, 0.5/2, 0.75/\tfrac43} {\draw (\pos*\W,-0.12) -- (\pos*\W,0.12); \node[below] at (\pos*\W,-0.14) {\footnotesize $p=\lab$};}
+\fill[green!60!black] (0.5*\W,0) circle (0.11);
+\node[below] at (0,-0.14) {\footnotesize $p=\infty$}; \node[below] at (\W,-0.14) {\footnotesize $p=1$};
+\foreach \ex in {0,1} \foreach \ey in {0,1.2} \filldraw[fill=white,draw=black] (\ex*\W,\ey) circle (0.09);
+\draw[->] (0,-0.75) -- (\W+0.4,-0.75) node[right] {\footnotesize $1/p$};
+\end{tikzpicture}
