@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 21:00:01 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `47dc9f49600c1a35c5c3da10afb6788801ae00c67ceda5fc1c60fa299311979f`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 20:59:57 UTC** (signed by DigiCert, serial `0x7167C27B1D0034C0CFFCB95B37E7C992`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 20:59 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980983 at 2026-12-20 21:32:39 UTC** (block hash `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -71,8 +71,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `47dc9f49600c1a35c5c3da10afb6788801ae00c67ceda5fc1c60fa299311979f`) at **`2026-12-20 20:59:57 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Matsaev_1971_conjecture_is_false_v3.pdf.tsr` certifies `Goel_Matsaev_1971_conjecture_is_false_v3.pdf` (SHA-256 `dfb80440093bc83a1529d80e1497a95104a36d7ff4cfeb89fb51239879daa7db`) at **`2026-12-20 20:59:57 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `47dc9f49600c1a35c5c3da10afb6788801ae00c67ceda5fc1c60fa299311979f`) — **Pending Bitcoin confirmation — submitted 2026-12-20 20:59 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Matsaev_1971_conjecture_is_false_v3.pdf.ots` certifies `Goel_Matsaev_1971_conjecture_is_false_v3.pdf` (SHA-256 `dfb80440093bc83a1529d80e1497a95104a36d7ff4cfeb89fb51239879daa7db`) — **Pending Bitcoin confirmation — submitted 2026-12-20 20:59 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `47dc9f49600c1a35c5c3da10afb6788801ae00c67ceda5fc1c60fa299311979f`) — **Confirmed in Bitcoin block #980983 at `2026-12-20 21:32:39 UTC`** (block `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`).
+- **OpenTimestamps (`.ots`):** `Goel_Matsaev_1971_conjecture_is_false_v3.pdf.ots` certifies `Goel_Matsaev_1971_conjecture_is_false_v3.pdf` (SHA-256 `dfb80440093bc83a1529d80e1497a95104a36d7ff4cfeb89fb51239879daa7db`) — **Confirmed in Bitcoin block #980983 at `2026-12-20 21:32:39 UTC`** (block `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25462907
