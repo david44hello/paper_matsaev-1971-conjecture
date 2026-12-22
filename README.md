@@ -1,10 +1,11 @@
 # The Matsaev (1971) conjecture is false for every p ≠ 2
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Current Version (Focused Preprint):** v3 (December 20, 2026; Lean wording standardized, mathematics and cited `v2.00` supporting-materials proof unchanged; Lean files on `main` unchanged from `v2.01`)  
-**First Version:** October 28, 2026 (v2.00, October 28, 2026, 11:53 UTC; v2.10, November 10, 2026, 16:03 UTC; v2.20, November 10, 2026, 16:10 UTC; v2.30, November 16, 2026, 19:37 UTC)  
+**Version:** v4  
+**Permanent record:** https://mathpreprints.org/CFUSL.LAJYT  
 **Preprint (Zenodo, latest version):** [https://doi.org/10.5281/zenodo.23691821](https://doi.org/10.5281/zenodo.23691821)  
 **Preprint (Zenodo, v3):** [https://doi.org/10.5281/zenodo.25462907](https://doi.org/10.5281/zenodo.25462907)  
+**Preprint (Zenodo, v4):** [https://doi.org/10.5281/zenodo.25532738](https://doi.org/10.5281/zenodo.25532738)  
 **Prior Zenodo Editions:** [v2.30](https://doi.org/10.5281/zenodo.24290031) · [v2.20](https://doi.org/10.5281/zenodo.24115115) · [v2.10](https://doi.org/10.5281/zenodo.24114983) · [v2.00](https://doi.org/10.5281/zenodo.23691822) · **Hexagon:** [https://hexagonmath.org/2611.00547](https://hexagonmath.org/2611.00547)  
 **Expanded Version (with further results):** [https://doi.org/10.5281/zenodo.23691816](https://doi.org/10.5281/zenodo.23691816)  
 **Lean 4 Formalization (76 declarations, tag `matsaev-1971-conjecture-v2.00`):** [https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean](https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean)  
@@ -16,17 +17,14 @@
 
 The Matsaev (1971) conjecture asserts that for 1 < p < ∞, every contraction T on an L^p space and every polynomial P satisfy ||P(T)|| <= ||P(S)||, where S is the right shift on l^p(N); for p = 2 this is von Neumann's inequality. Drury (2011) disproved it for p = 4, and hence by duality for p = 4/3, with a computer-assisted example. We prove that the conjecture fails for every p in (1, ∞) \ {2}, even with T a real 2x2 matrix and P a real quadratic polynomial, using an explicit Bellman function for p > 2 and duality for 1 < p < 2. In the other direction, the conjecture holds for every quadratic polynomial whose constant and leading coefficients have equal modulus.
 
-## Lean 4 Formalization
+## Lean 4 Verification
 
-These results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32`, and registered on Palomar at [PALOMAR-2026-11-29-000019 (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000019&version=1) for eight selected statements.
-
-- **Full 76-declaration comparison (tag `matsaev-1971-conjecture-v2.00` in `david44hello/papers_supporting_materials`):** [matsaev-1971-conjecture/lean](https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean) — the standalone `lake comparator` comparison using `nanoda 0.4.32` covers all 76 declarations in the v2.00 supporting materials, proved unconditionally from Lean's three standard axioms with zero custom axioms.
-- **Registered 8-statement snapshot (tag `v2.01` in this repository):** [tree/v2.01/lean](https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/v2.01/lean) — the eight statements registered on Palomar cover the failure of the conjecture, Theorem A and its two explicit forms, the complex norm identity in Theorem 3.6, Theorem B, Corollary 5.1, and Remark 5.2.
+Lean 4 source: https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-29-000019` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000019&version=1 registers 8 selected statements, including Theorems A and B and Corollary 5.1, on tag https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/v2.01/lean ). All 76 checked statements (covering Theorems A and B and every numbered theorem, lemma, corollary, and remark of the paper) are proved unconditionally using only Lean's three standard axioms.
 
 ## Contents
 
-- `paper/Goel_Matsaev_1971_conjecture_is_false_v3.pdf` — Focused preprint (v3, 13 pages; mathematics unchanged from v2.30).
-- `paper/Goel_Matsaev_1971_conjecture_is_false_v3.tex` and `paper/fig_matsaev_*.tex` — Complete LaTeX source and TikZ figures.
+- `paper/Goel_Matsaev_1971_conjecture_is_false_v4.pdf` — Focused preprint (v4, 13 pages).
+- `paper/Goel_Matsaev_1971_conjecture_is_false_v4.tex` and `paper/fig_matsaev_*.tex` — Complete LaTeX source and TikZ figures.
 - `lean/` — Unconditional Lean 4 formalization packaged for Palomar (unchanged from tag `v2.01`; see `lean/README.md` for verification instructions). The original 76-declaration v2.00 proof release cited in the paper is preserved unchanged in `david44hello/papers_supporting_materials` at tag `matsaev-1971-conjecture-v2.00`.
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
 

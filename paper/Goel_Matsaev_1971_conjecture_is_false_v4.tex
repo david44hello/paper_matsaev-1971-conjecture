@@ -1,0 +1,753 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black, citecolor=black, pdftitle={The Matsaev (1971) conjecture is false for every p other than 2}, pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\setlength{\emergencystretch}{3em}
+
+\title[The Matsaev conjecture is false for every $p\neq2$]{The Matsaev (1971) conjecture is false\\ for every $p\neq 2$}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 47A30; Secondary 47A60, 47B37, 46E30}
+\keywords{Matsaev's conjecture, von Neumann's inequality, $L^p$ spaces, Bellman function}
+\date{}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.23691822}{October 28, 2026, 11:53 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/CFUSL.LAJYT}{mathpreprints.org/CFUSL.LAJYT}}
+
+\begin{document}
+
+\begin{abstract}
+The Matsaev (1971) conjecture asserts that for $1<p<\infty$, every contraction $T$ on an $L^p$ space and every polynomial $P$
+satisfy $\norm{P(T)}\le\norm{P(S)}$, where $S$ is the right shift on $\ell^p(\N)$; for $p=2$ this is von Neumann's inequality. Drury
+(2011) disproved it for $p=4$, and hence, by duality, for $p=4/3$, with a computer-assisted example. We prove that it fails for every $p\in(1,\infty)\setminus\{2\}$, even with $T$ a real $2\times2$ matrix and $P$ a real quadratic
+polynomial.{} Let $P_a(z)=1+az-Bz^2$ with $B>0$. For $p\ne2$ and small $a>0$ we show that $\norm{P_a(S)}=\norm{P_a(J)}$, where $J$ is the rotation
+of $\ell^p_2$ ($\C^2$ with the $\ell^p$ norm) by a right angle. For $p>2$ the bound $\norm{P_a(S)}\le\norm{P_a(J)}$ comes from a
+Bellman function: a function $G$ of two real variables such that, for every real sequence $x\in\ell^p(\N)$ (with
+$x_{-1}=x_{-2}=0$) and every $n\ge0$, $|(P_a(S)x)_n|^p\le\norm{P_a(J)}^p|x_n|^p+G(x_{n-1},x_{n-2})-G(x_n,x_{n-1})$; the $G$ terms
+cancel in the sum over $n$. For $1<p<2$ the bound follows by duality. If $B>1$, a rotation by an angle slightly
+larger than $\pi/2$, scaled down to a contraction, gives a real $2\times2$ matrix $T$ with
+$\norm{P_a(T)}>\norm{P_a(J)}=\norm{P_a(S)}$. In the other direction, the conjecture holds for every quadratic whose constant and
+leading coefficients have equal modulus.\footnotemark[2]
+\end{abstract}
+
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{40pt}
+\vspace{-12pt}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-10-28, 11:53 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.23691822}{doi:10.5281/zenodo.23691822} (latest \href{https://doi.org/10.5281/zenodo.23691821}{23691821})
+\item \textbf{2026-11-10, 16:03 UTC} --- v2.10: \href{https://doi.org/10.5281/zenodo.24114983}{doi:10.5281/zenodo.24114983}
+\item \textbf{2026-11-10, 16:10 UTC} --- v2.20: \href{https://doi.org/10.5281/zenodo.24115115}{doi:10.5281/zenodo.24115115}
+\item \textbf{2026-11-16, 19:37 UTC} --- v2.30: \href{https://doi.org/10.5281/zenodo.24290031}{doi:10.5281/zenodo.24290031} $\cdot$ \href{https://hexagonmath.org/2611.00547}{Hexagon 2611.00547}
+\item \textbf{2026-12-20, 20:59 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25462907}{doi:10.5281/zenodo.25462907} $\cdot$ \href{https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/v3}{GitHub v3}
+\item \textbf{2026-12-22, 15:31 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25532738}{doi:10.5281/zenodo.25532738} $\cdot$ \href{https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further results~\cite{G}: \url{https://doi.org/10.5281/zenodo.23691816}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000019} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000019&version=1} registers 8 selected statements, including Theorems A and B and Corollary 5.1, on tag \url{https://github.com/david44hello/paper_matsaev-1971-conjecture/tree/v2.01/lean} ). All 76 checked statements (covering Theorems~A and~B and every numbered theorem, lemma, corollary, and remark of the paper) are proved unconditionally using only Lean's three standard axioms.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $1<p<\infty$, let $S$ be the right shift on $\ell^p(\N)$, $\N=\{0,1,2,\dots\}$, given by $(Sx)_n=x_{n-1}$ with $x_{-1}=0$,
+and let $T$ be a contraction on an $L^p$ space ($\norm{T}\le1$). The conjecture of V.~I.~Matsaev appears in Nikol'skii's 1971 list
+of problems \cite[Problem~V]{Ni74}; some authors date it to 1966 \cite{Ra20}. It states that
+\begin{equation}\label{eq:matsaev}
+\norm{P(T)}_{L^p\to L^p}\;\le\;\norm{P(S)}_{\ell^p\to\ell^p}\qquad\text{for every polynomial }P(z)=\textstyle\sum_{k=0}^{\deg P}c_kz^k,\
+c_k\in\C .
+\end{equation}
+We show that \eqref{eq:matsaev} fails for every $p\in(1,\infty)$ other than $2$, with $T$ a real $2\times2$ matrix
+and $P$ a real quadratic (Theorem~\ref{thm:A}), and that it holds for every quadratic $P$ with $|c_0|=|c_2|$ (Theorem~\ref{thm:B}).
+
+\emph{Notation.} We write $\ell^p_2$ for $\C^2$ (or $\R^2$) with the norm $\norm{\xi}_p=(|\xi_1|^p+|\xi_2|^p)^{1/p}$ (and
+$\norm{\xi}_\infty=\max(|\xi_1|,|\xi_2|)$); it is the
+$L^p$ space of a measure space with two atoms of mass one. For $p=1$ and $p=\infty$, $S$ is the right shift on $\ell^p(\N)$ given
+by the same formula as above. For an operator $A$ on an $L^p$ space (in particular on $\ell^p$ or
+$\ell^p_2$), $\norm{A}_p$ denotes its operator norm (so \eqref{eq:matsaev} reads $\norm{P(T)}_p\le\norm{P(S)}_p$), and $I$
+is the identity; $\ell^p$ stands for $\ell^p(\N)$. We also write $J(\xi_1,\xi_2)=(\xi_2,-\xi_1)$, the
+clockwise rotation by a right angle, and $R_\theta=\exp(\theta J)=\cos\theta\,I+\sin\theta\,J$ (as $J^2=-I$), the clockwise
+rotation by the angle $\theta$. The table below compares our two main
+results with what was known before, and Figure~\ref{fig:beforeafter} shows the conjecture for each $p$ before and after this paper.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{0.45\textwidth}|p{0.45\textwidth}|}
+\hline
+\textbf{Best result before this paper} & \textbf{New result}\\
+\hline
+Known to fail for $p=4$ and $p=4/3$, by a computer-assisted
+proof (Drury 2011 \cite{Dr11}). & Matsaev's conjecture fails for every $p\in(1,\infty)\setminus\{2\}$, with a real $2\times2$ contraction and a real quadratic
+(Theorem~\ref{thm:A}, proved in Section~\ref{sec:proofs})\\
+\hline
+For $p=2$, known for every $P$ (von Neumann's inequality). For
+$p\ne2$, to our knowledge, known to hold for all contractions only in the trivial case $\norm{P(S)}_p=\sum|c_k|$ (see the
+Background below), for example when $\deg P\le1$, or when $P$ is real with coefficients all of one sign or of alternating signs
+\cite[Prop.~6.1]{Ar13}. & Matsaev's conjecture holds for every quadratic $P=c_0+c_1z+c_2z^2$ with $|c_0|=|c_2|$, for every $p$ and every contraction
+(Theorem~\ref{thm:B}, proved in Section~\ref{sec:proofs})\\
+\hline
+\end{tabular}
+\end{center}
+\medskip
+
+\begin{figure}[ht]
+\centering
+\input{fig_matsaev_before_after}
+\caption{Matsaev's conjecture for each $p\in(1,\infty)$, placed by $1/p$, so that $p$ and its dual exponent $p'=p/(p-1)$ lie
+symmetrically about $p=2$. Top, before this paper: true for $p=2$ (von Neumann's inequality), false for $p=4$ and $p=4/3$
+(Drury \cite{Dr11}), and not known otherwise (hatched). Bottom, this paper: false for every $p\ne2$ (Theorem~\ref{thm:A}). The endpoints $p=\infty$ and $p=1$ (open circles) lie outside the conjecture; there \eqref{eq:matsaev} holds (see the Background).}
+\label{fig:beforeafter}
+\end{figure}
+
+\noindent\emph{Background.} For $p=2$, inequality \eqref{eq:matsaev} is von Neumann's inequality. For every $p\in[1,\infty]$ and
+every contraction $T$, the triangle inequality and $\norm{T^k}_p\le1$ give the \emph{trivial bound} $\norm{P(T)}_p\le\sum_k|c_k|$.
+For $p=1$ and $p=\infty$ also $\norm{P(S)}_p=\sum_k|c_k|$, so \eqref{eq:matsaev} holds trivially: for $p=1$ apply $P(S)$ to the
+unit vector $e_0=(1,0,0,\dots)$; for $p=\infty$, with $d=\deg P$, take $x_n=\overline{c_{d-n}}/|c_{d-n}|$ for $0\le n\le d$ with
+$c_{d-n}\ne0$ and $x_n=0$ otherwise, so that $(P(S)x)_d=\sum_k|c_k|$. The trivial bound proves \eqref{eq:matsaev}, for a given
+$p$, for every polynomial with $\norm{P(S)}_p=\sum_k|c_k|$.
+Every polynomial of degree at most one is of this kind. To see this, let $P(z)=c_0+c_1z$ and choose $\omega,\mu\in\C$ with
+$|\omega|=|\mu|=1$, $\omega c_0=|c_0|$ and $\omega\mu c_1=|c_1|$. The operator $\omega P(\mu S)$ has the same norm as $P(S)$,
+because $\mu S=USU^{-1}$ with the isometry $(Ux)_n=\mu^nx_n$. For $x=(1,\dots,1,0,0,\dots)$ with $N$ ones,
+$\omega P(\mu S)x=(|c_0|,\,|c_0|+|c_1|,\dots,|c_0|+|c_1|,\,|c_1|,0,0,\dots)$, with $N-1$ entries equal to $|c_0|+|c_1|$; so
+$\norm{\omega P(\mu S)x}_p/\norm{x}_p\to|c_0|+|c_1|$ as $N\to\infty$, and, with the trivial bound, $\norm{P(S)}_p=|c_0|+|c_1|$.
+
+For $p\ne2$, \eqref{eq:matsaev} is known to hold
+for positive contractions ($Tx\ge0$ whenever $x\ge0$), by the dilation theorem of Akcoglu and Sucheston \cite{AS77}
+combined with the transference principle of Coifman, Rochberg and Weiss \cite{CRW78}, and, more generally, for contractions $T$
+with a positive contractive majorant (a positive contraction $T_+$ with $|Tx|\le T_+|x|$ for every $x$), because such contractions have isometric dilations (Peller \cite{Pe81}; see
+\cite[Sec.~1]{Ar13}). This class contains the isometries, the Lamperti contractions (which map functions with disjoint supports to functions with disjoint
+supports) and the absolute contractions
+(contractions on both $L^1$ and $L^\infty$); for the last two see also Peller \cite{Pe76,Pe78}.
+
+Drury \cite{Dr11} found a real $2\times2$ matrix and $P(z)=1+2z-\tfrac{22}{5}z^2$ (of the form $1+az-Bz^2$
+used below, with $a=2$, $B=\frac{22}{5}$) that violate \eqref{eq:matsaev} for $p=4$, hence, by duality (Lemma~\ref{lem:dual}), for $p=4/3$; the norms
+$\norm{P(T)}_4$ and $\norm{P(S)}_4$ were bounded with computer assistance. Fackler \cite[Sec.~2.3]{Fa15} noted that an analytic
+approach was missing, and, to our knowledge, no counterexample other than Drury's was known (see \cite[Sec.~1]{Ar13} and \cite[Sec.~2.3]{Fa15}). For polynomials in several commuting contractions, the analogue of \eqref{eq:matsaev} is known to fail for
+every $1<p<\infty$ once the number of contractions is large enough (Ray \cite{Ra20}); this does not decide the one-variable
+conjecture studied here.
+
+\begin{mainthm}\label{thm:A}
+Let $p\in(1,\infty)$, $p\neq2$, $B>1$, and $P_a(z)=1+az-Bz^2$. For every sufficiently small $a>0$ (how small depends only
+on $p$ and $B$) there is a real $2\times2$ matrix $T$ with $\norm{T}_p\le1$ on $\ell^p_2$ such that
+\[
+\norm{P_a(T)}_p\;>\;\norm{P_a(S)}_p .
+\]
+For $p>2$ one can take $T=e^{-\varepsilon D_*/2}R_{\pi/2+\varepsilon/2}$, for every sufficiently small $\varepsilon>0$ (depending on
+$p$, $B$ and $a$), where $D_*=\max_{0\le t\le1}(t-t^{p-1})/(1+t^p)>0$ depends only on $p$ (Lemma~\ref{lem:N1}). For $1<p<2$ one can
+take the transpose of the matrix above, built for the dual exponent $p'=p/(p-1)>2$ in place of $p$; since the transpose of
+$R_\theta$ is $R_{-\theta}$, this is $T=e^{-\varepsilon D_*'/2}R_{-\pi/2-\varepsilon/2}$, where $D_*'$ is $D_*$ computed for $p'$:
+again a scaled rotation by slightly more than a right angle, now counterclockwise.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:B}
+Let $P(z)=c_0+c_1z+c_2z^2$ with complex coefficients and $|c_0|=|c_2|$. Then $\norm{P(T)}_p\le\norm{P(S)}_p$ for every $1\le p\le\infty$ and every contraction
+$T$ on every $L^p$ space.
+\end{mainthm}
+
+\noindent\emph{Idea of the proof of Theorem~\ref{thm:A}.} Let $(x_n)_{n\in\Z}$ be a two-sided sequence with $x_{n+2}=-x_n$ for
+all $n$, and shift it by the same formula, $(Sx)_n=x_{n-1}$. Then
+$((Sx)_n,(Sx)_{n-1})=(x_{n-1},x_{n-2})=(x_{n-1},-x_n)=J(x_n,x_{n-1})$: on pairs of consecutive terms of such sequences, $S$ acts
+as $J$. Truncating long pieces of such sequences gives $\norm{P(J)}_p\le\norm{P(S)}_p$ for every $P$ (Lemma~\ref{lem:J}). For $P_0(z)=1-Bz^2$ we have $P_0(J)=I-BJ^2=(1+B)I$, so
+$1+B=\norm{P_0(J)}_p\le\norm{P_0(S)}_p\le1+B$ (Lemma~\ref{lem:J} and the triangle inequality); thus $\norm{P_0(S)}_p=1+B$, and
+$P_0(S)$ has many almost-maximising vectors:
+long truncations $x$ of every sequence with $x_{n+2}=-x_n$ give $\norm{P_0(S)x}_p/\norm{x}_p$ close to $1+B$.
+
+For $p\ne2$ and small $a>0$ we prove that $P_a(S)$ still has exactly
+the norm $C_a=\norm{P_a(J)}_p$ (Theorem~\ref{thm:SJ}). For $p>2$ the upper bound comes from a Bellman function, a function $G$
+of two real variables with $|(P_a(S)x)_n|^p\le C_a^p|x_n|^p+G(x_{n-1},x_{n-2})-G(x_n,x_{n-1})$ for every real $x\in\ell^p(\N)$
+(with $x_{-1}=x_{-2}=0$) and every $n\ge0$; in the sum over $n$ the $G$ terms cancel, so $\norm{P_a(S)}_p\le C_a$
+(Lemma~\ref{lem:bellman}). For $1<p<2$ the upper bound follows by duality (Lemma~\ref{lem:dual}).
+
+For $p>2$ we compose $J$ with the rotation $R_{\varepsilon/2}$ and multiply by $e^{-\varepsilon D_*/2}$; this gives the matrix
+$T_\varepsilon=e^{-\varepsilon D_*/2}R_{\varepsilon/2}J=e^{-\varepsilon D_*/2}R_{\pi/2+\varepsilon/2}$ of Theorem~\ref{thm:A}. The
+factor $e^{-\varepsilon D_*/2}$ compensates the largest possible rate of growth of the $\ell^p$ norm under the rotations
+$R_{\varepsilon/2}$ (at most $D_*/2$ per unit of $\varepsilon$), so that $T_\varepsilon$ is still a contraction (Figure~\ref{fig:contraction}). To see this, put $\phi(y)=\sgn y\,|y|^{p-1}$ (so that
+$\frac{d}{dy}|y|^p=p\,\phi(y)$) and, for real $\xi\ne0$,
+\[
+Q(\xi)=\frac{\phi(\xi_1)\xi_2-\phi(\xi_2)\xi_1}{\norm{\xi}_p^p},\qquad\text{so that}\qquad
+Q(1,t)=\frac{t-t^{p-1}}{1+t^p}\quad(0\le t\le1).
+\]
+Since $\frac{d}{d\varepsilon}R_{\varepsilon/2}\xi\big|_{\varepsilon=0}=\frac12J\xi=\frac12(\xi_2,-\xi_1)$, the chain rule in each
+coordinate gives
+\[
+\frac{d}{d\varepsilon}\norm{R_{\varepsilon/2}\xi}_p^p\Big|_{\varepsilon=0}=\frac p2\bigl(\phi(\xi_1)\xi_2-\phi(\xi_2)\xi_1\bigr)
+=\frac p2\,Q(\xi)\norm{\xi}_p^p,
+\]
+hence, dividing by $p\norm{\xi}_p^{p-1}$,
+$\frac{d}{d\varepsilon}\norm{R_{\varepsilon/2}\xi}_p\big|_{\varepsilon=0}=\frac12\,Q(\xi)\norm{\xi}_p$.
+Lemma~\ref{lem:N1} shows that the maximum of $Q$ over all $\xi\ne0$ is attained at $\xi=(1,t_*)$ for some $t_*\in(0,1)$; so
+$\max Q=D_*$, and the derivative above is at most $\frac{D_*}2\norm{\xi}_p$, with equality at $\xi=(1,t_*)$. As
+$R_{(\varepsilon+h)/2}=R_{h/2}R_{\varepsilon/2}$, the same bound holds at every $\varepsilon$, with $\xi$ replaced by
+$R_{\varepsilon/2}\xi$. Thus $\frac{d}{d\varepsilon}\log\norm{R_{\varepsilon/2}\xi}_p\le\frac{D_*}2$, and integration from $0$
+to $\varepsilon$ gives $\norm{R_{\varepsilon/2}\xi}_p\le e^{\varepsilon D_*/2}\norm{\xi}_p$ for $\varepsilon\ge0$. As $J$ is an
+isometry of $\ell^p_2$ (it permutes the coordinates up to sign),
+$\norm{T_\varepsilon\xi}_p=e^{-\varepsilon D_*/2}\norm{R_{\varepsilon/2}J\xi}_p\le\norm{J\xi}_p=\norm{\xi}_p$; so $T_\varepsilon$ is a
+contraction on real vectors, and hence, by Lemma~\ref{lem:RC}, on $\ell^p_2$ (see also Lemma~\ref{lem:TK}).
+
+Let $\xi_a$ be a real vector at which $\norm{P_a(J)\xi}_p/\norm{\xi}_p$ is
+maximal, normalised by $(\xi_a)_1=1$ and close to $(1,t_*)$ (such a vector exists by Lemma~\ref{lem:SJmax}). The derivative in $\varepsilon$ at $\varepsilon=0$ of
+$\norm{P_a(T_\varepsilon)\xi_a}_p^p$ is
+\[
+\tfrac12\,p\,(p-1)(1+B)^{p-2}E_*\,a\,(B-1)+o(a)\quad(a\to0),\qquad E_*=\frac{t_*^{p-2}(1+t_*^2)^2}{1+t_*^p}>0
+\]
+(Lemma~\ref{lem:TK}). At $\varepsilon=0$ we have $T_0=J$, so $\norm{P_a(T_0)\xi_a}_p=\norm{P_a(J)}_p\norm{\xi_a}_p$ by the
+choice of $\xi_a$. Hence, for $B>1$ and every sufficiently small $a>0$, we get $\norm{P_a(T_\varepsilon)\xi_a}_p>\norm{P_a(J)}_p\norm{\xi_a}_p$,
+and so $\norm{P_a(T_\varepsilon)}_p>\norm{P_a(J)}_p$, for all sufficiently small $\varepsilon>0$; how small $\varepsilon$ must
+be depends on $a$. The gain $\norm{P_a(T_\varepsilon)}_p-\norm{P_a(J)}_p$ is positive, but it is small: it tends to $0$ as $\varepsilon\to0$,
+and the argument gives no explicit lower bound for it. Therefore an upper bound $\norm{P_a(S)}_p\le\norm{P_a(J)}_p+r$ with an
+error term $r>0$ would prove nothing unless $r$ were shown to be smaller than this gain. This is why we prove the exact equality
+$\norm{P_a(S)}_p=\norm{P_a(J)}_p$. For $B=1$ the gain vanishes to first order, and indeed for $B=1$
+inequality \eqref{eq:matsaev} holds (Theorem~\ref{thm:B}).
+
+\noindent\emph{Further results and relation to earlier work.}
+\begin{itemize}[leftmargin=1.5em]
+\item For $1<p<\infty$, $p\ne2$, we show in two cases that $\norm{P(S)}_p$ equals the norm of an explicit $2\times2$ matrix: for
+  every quadratic with $|c_0|=|c_2|$ (Corollary~\ref{cor:exactB}), and for $P_a(z)=1+az-Bz^2$, $B>0$, with $0<a<a_0$ (Theorem~\ref{thm:SJ}; $a_0>0$
+  depends on $p$ and $B$ and is not explicit). This norm can be strictly smaller than $\sum|c_k|$ (Remark~\ref{rem:triv}). To our knowledge, these are
+  the first exact formulas for $\norm{P(S)}_p$, $p\ne2$, other than the trivial formula $\norm{P(S)}_p=\sum|c_k|$; for real $P$ with nonzero
+  coefficients, the polynomials with $\norm{P(S)}_p=\sum|c_k|$ are characterised in \cite[Prop.~6.1]{Ar13}.
+\item The proof of Theorem~\ref{thm:B} is elementary: it writes $P(T)x$ as an average of two vectors and uses only the convexity
+  of $|\cdot|^p$ and Lemma~\ref{lem:J}; unlike the earlier positive results for classes of contractions recalled in the Background, it uses no dilation.
+\item An expanded version of this paper, with many other results, is posted on Zenodo \cite{G}. It gives explicit counterexamples for every $p\in[40/39,40]$, $p\ne2$
+  (previously, to our knowledge, the only explicit counterexample was Drury's, for $p=4$ and $p=4/3$ \cite{Dr11}). It also gives, with a proof
+  by hand, an explicit counterexample in which the polynomial and the rotation angle do not depend on $p$: $P(z)=1+2z-\frac65z^2$ and
+  $T=R_\theta/\norm{R_\theta}_p$, where $\theta\in(\pi/2,\pi)$ and $\cos\theta=-\frac1{12}$, violate \eqref{eq:matsaev} for every
+  $p\ne2$ close enough to $2$. These results are not used here.
+\end{itemize}
+
+\section{Basic facts}\label{sec:basic}
+
+As in the Introduction, for a real number $y$ put $\phi(y)=\sgn y\,|y|^{p-1}$, so that $\frac{d}{dy}|y|^p=p\,\phi(y)$ for $p>1$;
+on real $\xi\in\ell^p_2$, $\phi$ and $|\cdot|^{p-2}$ act
+coordinatewise, and a product of two vectors, such as $|\xi|^{p-2}\psi$, is taken coordinatewise. With $\langle\xi,\psi\rangle=\xi_1\psi_1+\xi_2\psi_2$,
+$\tfrac{d}{dh}\norm{\xi+h\psi}_p^p\big|_{h=0}=p\langle\phi(\xi),\psi\rangle$ for real $\xi,\psi$ and $p>1$.
+
+\begin{lemma}[real and complex norms]\label{lem:RC}
+Let $1\le p<\infty$. A real $2\times2$ matrix has the same norm on the real and on the complex $\ell^p_2$, and for a real
+polynomial $P$ the operator $P(S)$ has the same norm on the real and on the complex $\ell^p$.
+\end{lemma}
+\begin{proof}
+This is the Marcinkiewicz--Zygmund theorem \cite{MZ39} (see also \cite{HK05}). For a complex number $z=y_1+iy_2$ we have
+$y_1\cos\theta+y_2\sin\theta=|z|\cos(\theta-\arg z)$, so $\int_0^{2\pi}|y_1\cos\theta+y_2\sin\theta|^p\,d\theta=\beta_p|z|^p$
+with $\beta_p=\int_0^{2\pi}|\cos\theta|^p\,d\theta$. Let $A$ be a real matrix (a $2\times2$ matrix, or the infinite matrix of $P(S)$), and let $x=u+iv$ with real
+vectors $u,v$. Applying this identity to each coordinate of $Ax=Au+iAv$ gives
+$\norm{Ax}_p^p=\beta_p^{-1}\int_0^{2\pi}\norm{A(u\cos\theta+v\sin\theta)}_p^p\,d\theta$, and the same identity for $A=I$ gives
+$\norm{x}_p^p=\beta_p^{-1}\int_0^{2\pi}\norm{u\cos\theta+v\sin\theta}_p^p\,d\theta$. Write $\norm{A}_{\mathrm{real}}$ for the
+norm of $A$ on real vectors. Since
+$\norm{A(u\cos\theta+v\sin\theta)}_p\le\norm{A}_{\mathrm{real}}\norm{u\cos\theta+v\sin\theta}_p$ for every $\theta$, we get
+$\norm{Ax}_p\le\norm{A}_{\mathrm{real}}\norm{x}_p$: the complex norm of $A$ is at most its real norm. The reverse inequality is
+clear.
+\end{proof}
+
+\begin{lemma}[a lower bound for $\norm{P(S)}_p$]\label{lem:J}
+For every polynomial $P$ and $1\le p\le\infty$, $\norm{P(J)}_p\le\norm{P(S)}_p$.
+\end{lemma}
+\begin{proof}
+Let $\xi\in\C^2$ and let $x$ be the sequence with $(x_{n},x_{n-1})=J^{-n}\xi$ for $n\in\Z$. This is consistent: if
+$J^{-n-1}\xi=(b_1,b_2)$, then $J^{-n}\xi=J(b_1,b_2)=(b_2,-b_1)$, so both rules give $x_n=b_2$. Then
+$x_{n+2}=-x_n$ (as $J^{-2}=-I$), and with
+$X_n=(x_n,x_{n-1})$ we have $X_{n-k}=J^kX_n$, so $y_n:=\sum_kc_kx_{n-k}=(P(J)X_n)_1$. Since $X_{n+1}=J^{-1}X_n=-JX_n$ and $P(J)$ commutes with $J$,
+$(P(J)X_{n+1})_1=-(P(J)X_n)_2$. Hence, with $Y_n=P(J)X_n$ (so $Y_{n+1}=-JY_n$ and $Y_{n+2}=-Y_n$), the numbers
+$|y_n|,|y_{n+1}|,|y_{n+2}|,|y_{n+3}|$ are $|(Y_n)_1|,|(Y_n)_2|,|(Y_n)_1|,|(Y_n)_2|$; since
+$\norm{Y_n}_p=\norm{J^{-n}P(J)\xi}_p=\norm{P(J)\xi}_p$ ($J$ is an isometry of $\ell^p_2$), over any four consecutive indices
+$\sum|y_n|^p=2\norm{P(J)\xi}_p^p$, and likewise $\sum|x_n|^p=2\norm{\xi}_p^p$. For $j\ge1$ let $x^{(j)}\in\ell^p(\N)$ agree with $x$ for $0\le n<4j$ and vanish elsewhere. Then
+$\norm{x^{(j)}}_p^p=2j\norm{\xi}_p^p$, and $(P(S)x^{(j)})_n=y_n$ for $\deg P\le n<4j$, while $(P(S)x^{(j)})_n=0$ for
+$n\ge4j+\deg P$; so $\norm{P(S)x^{(j)}}_p^p=2j\norm{P(J)\xi}_p^p+O(1)$, and the ratio $\norm{P(S)x^{(j)}}_p^p/\norm{x^{(j)}}_p^p$
+tends to $\norm{P(J)\xi}_p^p/\norm{\xi}_p^p$ as $j\to\infty$ (the sums $\sum_{n\ge0}|(P(S)x^{(j)})_n|^p$ and
+$\sum_{0\le n<4j}|y_n|^p=2j\norm{P(J)\xi}_p^p$ differ only in the at most $2\deg P$ terms with $n<\deg P$ or
+$4j\le n<4j+\deg P$, and in these terms $|(P(S)x^{(j)})_n|$ and $|y_n|$ are at most $\sum_k|c_k|\max_m|x_m|$). Hence
+$\norm{P(S)}_p\ge\norm{P(J)\xi}_p/\norm{\xi}_p$ for every $\xi\ne0$, which is the claim. For $p=\infty$ the inequality is trivial:
+$\norm{P(J)}_\infty\le\sum|c_k|=\norm{P(S)}_\infty$.
+\end{proof}
+
+For $1<p<\infty$, Lemma~\ref{lem:J} also follows from Peller's results \cite{Pe81}, as $J$ is an isometry of $\ell^p_2$; we give
+the direct proof because its sequences with $x_{n+2}=-x_n$ reappear in Section~\ref{sec:SJ} (Lemma~\ref{lem:B0}).
+
+\begin{lemma}[duality]\label{lem:dual}
+For a polynomial $P$ and $1<p<\infty$, $\norm{P(S)}_p=\norm{P(S)}_{p'}$, $p'=p/(p-1)$. If $T$ is a real $2\times2$ matrix with
+transpose $T^{\mathsf t}$, then $\norm{P(T^{\mathsf t})}_p=\norm{P(T)}_{p'}$ and $\norm{T^{\mathsf t}}_p=\norm{T}_{p'}$ (norms on
+$\ell^p_2$ and on $\ell^{p'}_2$).
+\end{lemma}
+\begin{proof}
+Let $\mathcal C$ be convolution by $(c_k)$ on $\ell^p(\Z)$, $(\mathcal Cx)_n=\sum_kc_kx_{n-k}$. Then
+$\norm{P(S)}_p=\norm{\mathcal C}_p$: $P(S)$ is the restriction of $\mathcal C$ to the sequences that vanish at negative indices, so
+$\norm{P(S)}_p\le\norm{\mathcal C}_p$; conversely, a finitely supported $x\in\ell^p(\Z)$ can be translated into $\ell^p(\N)$,
+translations are isometries that commute with $\mathcal C$, and finitely supported vectors are dense, so
+$\norm{\mathcal C}_p\le\norm{P(S)}_p$. The adjoint of $\mathcal C$, acting on $\ell^{p'}(\Z)$, is convolution by $(c_{-k})$, which the reflection $n\mapsto-n$ (an isometry) turns back into
+convolution by $(c_k)$; hence $\norm{\mathcal C}_p=\norm{\mathcal C}_{p'}$, and the same holds for $P(S)$. The statements about matrices follow from $\norm{A^{\mathsf t}}_p=\norm{A}_{p'}$ (duality) and
+$P(T)^{\mathsf t}=P(T^{\mathsf t})$.
+\end{proof}
+
+\section{The norm of \texorpdfstring{$P_a(S)$}{Pa(S)} for small \texorpdfstring{$a$}{a}}\label{sec:SJ}
+
+Fix $p>2$, $B>0$, and $P_a(z)=1+az-Bz^2$; put $C_a:=\norm{P_a(J)}_p$ (by Lemma~\ref{lem:RC}, a maximum over real vectors). For a real sequence $x$, the \emph{window} at $n$ is
+$(u,v,w)=(x_n,x_{n-1},x_{n-2})$; then $(P_a(S)x)_n=u+av-Bw$.
+
+\begin{lemma}[a Bellman-function bound for $\norm{P_a(S)}_p$]\label{lem:bellman}
+Let $C>0$, and let $G:\R^2\to\R$ be continuous with $G(0,0)=0$. If
+\begin{equation}\label{eq:bellman}
+F(u,v,w):=C^p|u|^p+G(v,w)-G(u,v)-|u+av-Bw|^p\;\ge\;0\qquad\text{for all }(u,v,w)\in\R^3,
+\end{equation}
+then $\norm{P_a(S)}_p\le C$. We call such a $G$ a \emph{Bellman function} for $P_a$ and $C$.
+\end{lemma}
+\begin{proof}
+For a finitely supported real $x\in\ell^p(\N)$ (with $x_{-1}=x_{-2}=0$, and $x_n=0$ for $n>n_0$) sum \eqref{eq:bellman} over the
+windows at $0\le n\le n_0+2$: the $G$ terms telescope to $G(0,0)-G(0,0)=0$, so $\norm{P_a(S)x}_p^p\le C^p\norm{x}_p^p$. By density
+this holds for all real $x\in\ell^p(\N)$, and by Lemma~\ref{lem:RC} also for complex $x$.
+\end{proof}
+
+\begin{lemma}[the case $a=0$]\label{lem:B0}
+With $G_0(v,w)=B(1+B)^{p-1}(|v|^p+|w|^p)$ and $C=1+B$, \eqref{eq:bellman} holds for $a=0$:
+$F_0(u,v,w)=(1+B)^{p-1}\bigl(|u|^p+B|w|^p\bigr)-|u-Bw|^p\ge0$, with equality exactly on the plane $\Pi=\{w=-u\}$, the set of
+windows of the sequences with $x_{n+2}=-x_n$.
+\end{lemma}
+\begin{proof}
+The identities $G_0(v,w)-G_0(u,v)=B(1+B)^{p-1}(|w|^p-|u|^p)$ and $(1+B)^p-B(1+B)^{p-1}=(1+B)^{p-1}$ give the formula for $F_0$. Write
+$u-Bw=(1+B)\bigl(\tfrac1{1+B}u+\tfrac B{1+B}(-w)\bigr)$; strict convexity of $|\cdot|^p$ ($p>1$) gives
+$|u-Bw|^p\le(1+B)^{p-1}(|u|^p+B|w|^p)$, with equality if and only if $u=-w$.
+\end{proof}
+
+\begin{lemma}[growth of $F_0$ away from $\Pi$]\label{lem:B0q}
+With $\nu=u+w$, there is $\gamma_1=\gamma_1(p,B)>0$ with $F_0(u,v,w)\ge\gamma_1(|u|+|\nu|)^{p-2}\nu^2$ for all real $u,v,w$.
+\end{lemma}
+\begin{proof}
+The function $F_0$ does not depend on $v$, and both sides are homogeneous of degree $p$ in $(u,\nu)$, so it suffices to consider
+$\mathcal K=\{|u|+|\nu|=1\}$. On $\mathcal K$ with $\nu\ne0$, $F_0>0$ by Lemma~\ref{lem:B0}. Near $\nu=0$ on $\mathcal K$, $|u|$ is
+close to $1$, and the bases of the three $p$-th powers in $F_0$ (the numbers $y$ in its terms $|y|^p$), namely $u$,
+$w=\nu-u$ and $u-Bw=(1+B)u-B\nu$, are close to $\pm1,\mp1,\pm(1+B)$; so $F_0$
+is real-analytic there, $F_0=0$ at $\nu=0$,
+$\partial_\nu F_0=pB(1+B)^{p-1}\phi(\nu-u)+pB\,\phi\bigl((1+B)u-B\nu\bigr)$, which at $\nu=0$ is
+$-pB(1+B)^{p-1}\phi(u)+pB(1+B)^{p-1}\phi(u)=0$, and
+$\partial_\nu^2F_0=p(p-1)B(1+B)^{p-2}|u|^{p-2}>0$ at $\nu=0$. Hence $F_0/\nu^2$ extends to a positive continuous
+function on $\mathcal K$, and $\gamma_1$ is its minimum.
+\end{proof}
+
+\emph{The function $Q$.} As in the Introduction, for $\xi\in\R^2\setminus\{0\}$ put
+$Q(\xi)=\langle\phi(\xi),J\xi\rangle/\norm{\xi}_p^p=\bigl(\phi(\xi_1)\xi_2-\phi(\xi_2)\xi_1\bigr)/\norm{\xi}_p^p$. Since $J^2=-I$,
+$P_a(J)=(1+B)I+aJ$, so $\norm{P_a(J)\xi}_p^p=(1+B)^p\norm{\xi+hJ\xi}_p^p$ with $h=a/(1+B)$. The derivative formula of
+Section~\ref{sec:basic} gives the term of first order in $h$, namely $hp\langle\phi(\xi),J\xi\rangle=hp\,Q(\xi)\norm{\xi}_p^p$;
+the second derivative in $h$, namely $p(p-1)\sum_{i=1}^2|\xi_i+h(J\xi)_i|^{p-2}(J\xi)_i^2$, is bounded for $\xi$ on the
+Euclidean unit circle and $|h|\le1$ because $p>2$. Taylor's formula in $h$, and homogeneity in $\xi$, therefore give
+\begin{equation}\label{eq:Qexp}
+\norm{P_a(J)\xi}_p^p=(1+B)^p\norm{\xi}_p^p\Bigl(1+\tfrac{pa}{1+B}\,Q(\xi)\Bigr)+O(a^2)\norm{\xi}_p^p,
+\end{equation}
+so, to first order in $a$, the vectors $\xi$ that maximise $\norm{P_a(J)\xi}_p/\norm{\xi}_p$ are the maximisers of $Q$. For real
+$\sigma$ put $f(\sigma)=Q(1,\sigma)=\sigma(1-|\sigma|^{p-2})/(1+|\sigma|^p)$.
+
+\begin{lemma}[the maximum of $Q$]\label{lem:N1}
+Let $p>2$. The function $f$ has exactly one critical point $t_*$ in $(0,1)$; it is a nondegenerate maximum, and
+$D_*:=\max_{\xi\ne0}Q(\xi)=f(t_*)>0$ is attained exactly on the nonzero multiples of $(1,t_*)$ and of $J(1,t_*)$. Moreover
+\begin{equation}\label{eq:ST}
+1+t_*^{2p-2}=(p-1)\,t_*^{p-2}(1+t_*^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<t<1$, $f(t)=(t-t^{p-1})/(1+t^p)$, and by the quotient rule $f'(t)=g(t)/(1+t^p)^2$ with
+$g(t)=1+t^{2p-2}-(p-1)t^{p-2}(1+t^2)$. Next $g'(t)=(p-1)t^{p-3}\chi(t)$ with $\chi(t)=2t^p-pt^2-(p-2)$; since $\chi(0)=-(p-2)<0$ and
+$\chi'(t)=2pt\,(t^{p-2}-1)<0$ on $(0,1)$, $\chi<0$ there, so $g$ is strictly decreasing on $(0,1)$, from $g(0^+)=1$ to $g(1)=4-2p<0$. Hence
+$g$ has exactly one zero $t_*$, which is \eqref{eq:ST}, and $f''(t_*)=g'(t_*)/(1+t_*^p)^2<0$. As $f>0$ on $(0,1)$ and $f(0)=f(1)=0$,
+$t_*$ is the only maximiser of $f$ on $[0,1]$. Finally, $Q$ is invariant under $\xi\mapsto J\xi$, $\xi\mapsto-\xi$ and $\xi\mapsto c\xi$
+($c>0$). Replacing $\xi$ by $J\xi$ if necessary, we may assume $|\xi_2|\le|\xi_1|$; then $\xi$ is a multiple of $(1,\sigma)$ with
+$|\sigma|\le1$, and $Q(\xi)=f(\sigma)$. Since $f(\sigma)\le0$ for $\sigma\in[-1,0]$, the maximum of $Q$ is $f(t_*)$, attained exactly
+at the nonzero multiples of $(1,t_*)$ and of $J(1,t_*)$.
+\end{proof}
+
+For example, $t_*=2\sin(\pi/12)$, $D_*=2^{-3/2}$ for $p=4$, and $t_*=(\sqrt5-1)/2$, $D_*=\frac12$ for $p=6$ (Figure~\ref{fig:f}).
+
+\begin{figure}[ht]
+\centering
+\input{fig_matsaev_f}
+\caption{The function $f(t)=(t-t^{p-1})/(1+t^p)$ of Lemma~\ref{lem:N1} on $[0,1]$, for $p=3,4,6$. The dot marks its maximum
+$D_*=f(t_*)$ (for $p=4$ and $p=6$, the values given above). Plotted numerically; an illustration, not used in the proofs.}
+\label{fig:f}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{fig_matsaev_contraction}
+\caption{The real unit circle of $\ell^4_2$ (black); its image under the rotation $R_{\pi/2+\varepsilon/2}$ (red, dashed), which
+leaves the unit ball; and its image under $T_\varepsilon=e^{-\varepsilon D_*/2}R_{\pi/2+\varepsilon/2}$ (blue), which stays inside it
+(Lemma~\ref{lem:TK}). Here $\varepsilon=0.8$, larger than in Theorem~\ref{thm:A}, so that the curves are easy to tell apart. Computed numerically; an
+illustration, not used in the proofs.}
+\label{fig:contraction}
+\end{figure}
+
+\begin{lemma}[the maximising vectors of $P_a(J)$]\label{lem:SJmax}
+Let $p>2$ and $B>0$. We measure distances on the Euclidean unit circle of $\R^2$ by angle. Let $e_*=(1,t_*)/\norm{(1,t_*)}_2$, let
+$\mathcal O_0=\{\pm e_*,\pm Je_*\}$, and for $s\in\R^2$ put $\Sigma_a(s)=2\bigl(C_a^p\norm{s}_p^p-\norm{P_a(J)s}_p^p\bigr)$; thus
+$\Sigma_a\ge0$ by the definition of $C_a$. There are $\rho\in(0,\frac12\arctan t_*)$, $a_1>0$ and $\delta,\eta>0$ such that for
+$0<a<a_1$:
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item the function $\Sigma_a$ vanishes on the unit circle at exactly four points; if $s_a$ denotes the one nearest to $e_*$, these points are
+$\mathcal O_a=\{\pm s_a,\pm Js_a\}$; they are the maximisers of $\norm{P_a(J)s}_p/\norm{s}_p$ on the unit circle, and $\mathcal O_a$ lies within angular distance
+$\rho/2$ of $\mathcal O_0$;
+\item if $s$ is on the unit circle at angular distance at least $\rho$ from $\mathcal O_a$, then $\Sigma_a(s)\ge a\delta$;
+\item if $s$ is on the unit circle at angular distance $r(s)\le\rho$ from $\mathcal O_a$, then $\Sigma_a(s)\ge a\eta\,r(s)^2$;
+\item with $s_0:=e_*$, the maps $a\mapsto s_a$ and $a\mapsto C_a^p$ are real-analytic on $[0,a_1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+With $\theta$ the angle on the unit circle and $\theta_*=\arctan t_*$, we have $Q(\cos\theta,\sin\theta)=f(\tan\theta)$
+near $\theta_*$, and $f'(t_*)=0$ gives $\partial_\theta^2Q(\theta_*)=f''(t_*)\sec^4\theta_*<0$; by the invariance of $Q$
+under $\xi\mapsto J\xi$ and $\xi\mapsto-\xi$, the same holds at the other three points of $\mathcal O_0$. The points
+$(0,\pm1)$, $(\pm1,0)$ are at angular distance at least $\arctan t_*$ from $\mathcal O_0$. Hence we can fix
+$\rho\in(0,\frac12\arctan t_*)$ and $m>0$ such that $\partial_\theta^2Q\le-m$ on the four closed arcs of angular radius
+$2\rho$ centred at the points of $\mathcal O_0$ (the \emph{$2\rho$-arcs}); these arcs are disjoint and avoid the
+coordinate axes. Write
+\begin{gather*}
+\frac{\Sigma_a(s)}a=2\norm{s}_p^p\bigl(c(a)-H(a,s)\bigr),\qquad\text{where}\\
+H(a,s)=\frac1a\Bigl(\frac{\norm{P_a(J)s}_p^p}{\norm{s}_p^p}-(1+B)^p\Bigr),\qquad c(a)=\max_{s\ne0}H(a,s)=\frac{C_a^p-(1+B)^p}a .
+\end{gather*}
+By \eqref{eq:Qexp}, $H(a,s)\to H(0,s):=p(1+B)^{p-1}Q(s)$ uniformly on the unit circle, hence $c(a)\to p(1+B)^{p-1}D_*$ and,
+uniformly on the unit circle,
+\[
+\Sigma_a(s)/a\;\longrightarrow\;\Sigma'(s):=2p(1+B)^{p-1}\norm{s}_p^p\bigl(D_*-Q(s)\bigr)\qquad(a\to0^+).
+\]
+(As $\Sigma_0=0$, $\Sigma'(s)$ is the right derivative of $\Sigma_a(s)$ at $a=0$.)
+On the $2\rho$-arcs both coordinates of $s$ have absolute value at least $\sin(\arctan t_*-2\rho)$, so for
+$|a|<\frac12(1+B)\sin(\arctan t_*-2\rho)$ no coordinate of $P_a(J)s=(1+B)s+aJs$ vanishes there. For such $a$,
+$\norm{P_a(J)s}_p^p/\norm{s}_p^p$ is real-analytic in $(a,s)$ and equals $(1+B)^p$ at $a=0$, so $H$ (with the value $H(0,s)$
+above) is real-analytic in $(a,s)$, also at $a=0$. In particular $H(a,\cdot)\to H(0,\cdot)$ in $C^2$ on these arcs. By Lemma~\ref{lem:N1},
+$\Sigma'\ge0$ vanishes on the unit circle exactly on $\mathcal O_0$. Put
+\[
+\delta=\tfrac12\min\{\Sigma'(s):\ \norm{s}_2=1,\ s\text{ at angular distance}\ge\rho/2\text{ from }\mathcal O_0\}>0,\qquad
+m_1=\tfrac12p(1+B)^{p-1}m .
+\]
+By the uniform convergence, and the $C^2$ convergence with $\partial_\theta^2H(0,\cdot)=p(1+B)^{p-1}\partial_\theta^2Q\le-2m_1$, there is
+$a_1>0$ such that for $0<a<a_1$: $\Sigma_a/a\ge\delta$ at angular distance $\ge\rho/2$ from $\mathcal O_0$, and
+$\partial_\theta^2H(a,\cdot)\le-m_1$ on the closed $2\rho$-arcs. Decreasing $a_1$ if necessary, we may also assume that
+$a_1\le\frac12(1+B)\sin(\arctan t_*-2\rho)$, so that $H$ is real-analytic on $[0,a_1)$ times the $2\rho$-arcs.
+
+\emph{Proof of (i) and (iv).} The maximisers of $H(a,\cdot)$ on the unit circle are the zeros of $\Sigma_a$ there, so they lie within angular distance
+$\rho/2$ of $\mathcal O_0$; by the invariance under $s\mapsto Js$ and $s\mapsto-s$ there is a maximiser near each point of
+$\mathcal O_0$. As $H(a,\cdot)$ is strictly concave on each $2\rho$-arc, the arc around a point $o\in\mathcal O_0$ contains exactly
+one maximiser, namely the only zero of $\partial_\theta H(a,\cdot)$ on that arc. For $a=0$ this maximiser is $o$, as
+$H(0,\cdot)=p(1+B)^{p-1}Q$ (Lemma~\ref{lem:N1}). Since $\partial_\theta^2H(a,\cdot)\le-m_1<0$ on the arc for every $a\in[0,a_1)$, the
+implicit function theorem for $\partial_\theta H=0$, applied at each $a\in[0,a_1)$, shows that this maximiser is a real-analytic
+function of $a\in[0,a_1)$ with value $o$ at $a=0$; for $o=e_*$ it is $s_a$. Hence $c(a)=H(a,s_a)$ is real-analytic in $a$, and so is $C_a^p=(1+B)^p+a\,c(a)$.
+
+\emph{Proof of (ii).} If $s$ is at angular distance $\ge\rho$ from $\mathcal O_a$, it is at angular distance $\ge\rho/2$ from $\mathcal O_0$, so
+$\Sigma_a(s)\ge a\delta$.
+
+\emph{Proof of (iii).} Let $o_a$ be the point of $\mathcal O_a$ nearest to $s$, so that $r(s)$ is the angular distance from $s$ to $o_a$, and let $o$
+be the point of $\mathcal O_0$ within $\rho/2$ of $o_a$. The arc from $o_a$ to $s$ lies within $3\rho/2<2\rho$ of $o$; on this arc
+$\partial_\theta^2H(a,\cdot)\le-m_1$, and $\partial_\theta H(a,o_a)=0$, so $c(a)-H(a,s)\ge\tfrac12m_1r(s)^2$. Hence
+$\Sigma_a(s)\ge a\eta\,r(s)^2$ with $\eta=m_1\min_{\norm{s}_2=1}\norm{s}_p^p$.
+\end{proof}
+
+\begin{theorem}[$\norm{P_a(S)}_p=\norm{P_a(J)}_p$ for small $a$]\label{thm:SJ}
+For every $p>2$ and $B>0$ there is $a_0=a_0(p,B)>0$ such that $\norm{P_a(S)}_p=\norm{P_a(J)}_p$ for $0\le a<a_0$; for $1<p<2$ the
+same holds for $0\le a<a_0(p',B)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:J} only $\norm{P_a(S)}_p\le C_a$ needs proof (and only this inequality is used for Theorem~\ref{thm:A}). For $a=0$
+it is Lemma~\ref{lem:B0}. For small $a>0$ we construct $G=G_a$ with $C=C_a$ in Lemma~\ref{lem:bellman}.
+
+\emph{Outline.} Write a window as $\hat s+\nu e_3$ with the \emph{state} $s=(u,v)$, $\hat s=(u,v,-u)\in\Pi$, $\nu=u+w$ and
+$e_3=(0,0,1)$. At $a=0$, $F_0\ge0$ vanishes exactly on $\Pi$ and grows like $(|u|+|\nu|)^{p-2}\nu^2$ off it (Lemmas~\ref{lem:B0}
+and~\ref{lem:B0q}). First, along a sequence with $x_{n+2}=-x_n$ the states run through the cycle $s,-Js,-s,Js$, and the sum of $F$ (with $C=C_a$)
+over the four windows does not depend on $G$: it is $\Sigma_a(s)$. Second, we take $G_a=G_0+\frac12\Delta_a+k_a$, with $\Delta_a$ and $k_a$
+defined in Steps~1 and~2, and $F_a$ denotes $F$ with $C=C_a$ and $G=G_a$. Then $F_a$ takes the same value $\frac14\Sigma_a(s)$ at each of the four windows of the cycle; in particular
+$F_a(\hat s)=\frac14\Sigma_a(s)\ge0$, which is zero exactly when $s=0$ or $s$ lies on a ray through a point of $\mathcal O_a$, and
+grows quadratically off these rays
+(Lemma~\ref{lem:SJmax}). Third, since we need $F_a\ge0$, the gradient of $F_a$ must vanish wherever $F_a$ vanishes. Along $\Pi$ this
+holds automatically. In the direction $e_3$, across $\Pi$, it is achieved by the term $k_a$, which is of size $O(a)$ and does not change
+$F_a$ on $\Pi$. Fourth, $F_a-F_0$ and its gradient are of size $O(a)$ on bounded sets (Step~5). Away from $\mathcal O_a$, $\Sigma_a\ge a\delta$ absorbs this error for small $\nu$,
+and $F_0$ absorbs it for large $\nu$; near $\mathcal O_a$, $F_a$ is bounded below by a positive quadratic form in the distance to
+$\mathcal O_a$ and $\nu$. Throughout, $J(u,v)=(v,-u)$, and $\rho$, $a_1$, $\delta$, $\eta$, $\mathcal O_a$, $s_a$ are those of
+Lemma~\ref{lem:SJmax}; the constant $a_1$ will be decreased finitely many times.
+
+\emph{Step 1: the sum over a cycle of windows.} For a sequence with $x_{n+2}=-x_n$, if the window at $n$ is $\hat s$, then the window at $n+1$ is $\widehat{-Js}$, and $(v,w)=(v,-u)=Js$ on
+$\Pi$. Thus, with
+\[
+\Delta_a(s)=C_a^p|u|^p-|(1+B)u+av|^p ,
+\]
+$F(\hat s)=\Delta_a(s)+G(Js)-G(s)$ on $\Pi$, for $C=C_a$. Since $\Delta_a$ is even and $-Js,-s,Js$ complete the cycle of $s$, the $G$
+terms telescope around the cycle and
+\begin{equation}\label{eq:Sigma}
+\sum_{s'\in\{s,-Js,-s,Js\}}F(\widehat{s'})=2\bigl(\Delta_a(s)+\Delta_a(Js)\bigr)=\Sigma_a(s),
+\end{equation}
+because $\Delta_a(s)+\Delta_a(Js)=C_a^p(|u|^p+|v|^p)-|(1+B)u+av|^p-|(1+B)v-au|^p$ and $P_a(J)=(1+B)I+aJ$.
+
+\emph{Step 2: the Bellman function.} By Step~1, $F(\hat s)=\frac14\Sigma_a(s)$ for every $s$ if
+$G(Js)-G(s)=\frac12\bigl(\Delta_a(Js)-\Delta_a(s)\bigr)$; the choice $G=\frac12\Delta_a$ satisfies this. Adding to $G$ a function invariant under $J$
+does not change $F$ on $\Pi$. Accordingly, with $G_0$ as in Lemma~\ref{lem:B0}, we put
+\[
+G_a=G_0+\tfrac12\Delta_a+k_a,\qquad k_a=\lambda_1(a)k^{(1)}+\lambda_2(a)k^{(2)},\quad k^{(1)}(s)=(u^2+v^2)^{p/2},\ k^{(2)}(s)=|u|^p+|v|^p,
+\]
+with $\lambda(a)=(\lambda_1(a),\lambda_2(a))$ to be fixed in Step~4. The functions $G_0$, $k^{(1)}$, $k^{(2)}$ are even, $J$-invariant and
+homogeneous of degree $p$; the functions $k^{(1)}$ and $k^{(2)}$ are $C^2$ (as $p>2$); and $G_a(0,0)=0$. For $a=0$, $F_a$ is $F_0$ of Lemma~\ref{lem:B0}, as $\Delta_0=0$ and $\lambda(0)=0$ (see Step~4). On $\Pi$ the $J$-invariant parts cancel, so
+\begin{equation}\label{eq:onPi}
+F_a(\hat s)=\Delta_a(s)+\tfrac12\bigl(\Delta_a(Js)-\Delta_a(s)\bigr)=\tfrac14\Sigma_a(s)\ \ge0 .
+\end{equation}
+
+\emph{Step 3: the bases of the $p$-th powers near the zeros of $F_a$.} The function $|y|^p$ is real-analytic in $y$ for $y\ne0$, and we
+use its analyticity only there. We therefore show that the bases of all the $p$-th powers in $F_a$ stay away from $0$ near the windows $\hat s$, $s\in\mathcal O_a$. For $a>0$
+these bases are $u$, $v$, $w$ (from $|u|^p$, $G_0$, $k^{(2)}$), $(1+B)u+av$, $(1+B)v+aw$ (from $\Delta_a(u,v)$ and $\Delta_a(v,w)$) and
+$u+av-Bw$. The function $k^{(1)}$ is smooth where $u^2+v^2$ and $v^2+w^2$ are positive. For $\nu_0>0$ let
+\[
+\mathcal U(\nu_0)=\{(s,\nu):\ \norm{s}_2=1,\ s\text{ within angular distance }2\rho\text{ of }\mathcal O_0,\ |\nu|\le\nu_0\},
+\]
+with $s=(u,v)$ and $w=\nu-u$.
+At $a=0$ and $\nu=0$ the six bases are $u,v,-u,(1+B)u,(1+B)v,(1+B)u$, nonzero as $s$ avoids the axes. Hence we can fix
+$\nu_0\in(0,1)$ and $\kappa,q_*>0$ such that on $\mathcal U=\mathcal U(\nu_0)$ the six numbers $u$, $v$, $w$, $(1+B)u$, $(1+B)v$,
+$u-Bw$ have absolute value at least $\kappa$, and $\partial_\nu^2F_0\ge4q_*$ (at $\nu=0$, $\partial_\nu^2F_0=p(p-1)B(1+B)^{p-2}|u|^{p-2}$, by the proof of
+Lemma~\ref{lem:B0q}). For $a>0$ the bases $(1+B)u+av$, $(1+B)v+aw$ and $u+av-Bw$ differ from $(1+B)u$, $(1+B)v$ and $u-Bw$
+by $av$, $aw$ and $av$; as $|v|\le1$ and $|w|\le2$ on $\mathcal U$, these differences are at most $2a$ in absolute value.
+Therefore all six bases have absolute value at least $\kappa/2$ on $\mathcal U$ once $a\le\kappa/4$, and we shrink $a_1$ to at
+most $\kappa/4$. The terms $k^{(1)}(u,v)$ and $k^{(1)}(v,w)$ are also real-analytic on $\mathcal U$, as $u^2+v^2=1$ and
+$v^2+w^2\ge w^2\ge\kappa^2$ there.
+
+\emph{Step 4: the derivative across $\Pi$.} At the windows $\hat s$, $s\in\mathcal O_a$, $F_a=\frac14\Sigma_a=0$ by \eqref{eq:onPi} and
+Lemma~\ref{lem:SJmax}(i); since we need $F_a\ge0$, its gradient must vanish there. Along $\Pi$ it does, by \eqref{eq:onPi}; across
+$\Pi$ we impose it by the choice of $\lambda(a)$. Let $N_a(s)=\partial_\nu F_a(\hat s+\nu e_3)|_{\nu=0}$. The term $k_a(v,w)-k_a(u,v)$
+contributes $\partial_2k_a(Js)$ to $N_a(s)$, where $\partial_1,\partial_2$ are the partial derivatives in the first and second
+argument. For a $J$-invariant $C^1$ function $k$ (such as $k_a$), differentiating
+$k(J\xi)=k(\xi)$ gives $\nabla k(J\xi)=J\nabla k(\xi)$ (as $J^{\mathsf t}=J^{-1}$), so this contribution
+is $-\partial_1k_a(s)$, and its contribution to $N_a(Js)$ is $-\partial_1k_a(Js)=-\partial_2k_a(s)$. Write $N_a^0$ for $N_a$ with $k_a=0$. We
+choose $\lambda(a)$ so that
+\[
+\nabla k_a(s_a)=\bigl(N_a^0(s_a),\,N_a^0(Js_a)\bigr),\quad\text{i.e. }N_a(s_a)=N_a(Js_a)=0 .
+\]
+This is a $2\times2$ linear system. Here $s_0=e_*$ is a positive multiple of $(1,t_*)$; at $(1,t_*)$ the gradients of
+$k^{(1)},k^{(2)}$ are $p(1+t_*^2)^{(p-2)/2}(1,t_*)$ and $p(1,t_*^{p-1})$, and at $s_0$ they are positive multiples of these, so they
+are independent because $0<t_*<1$ and $p>2$. Moreover $N_0^0=\partial_\nu F_0=0$ on all of $\Pi$ ($F_0\ge0$ vanishes on $\Pi$), and
+$N_a^0$ and $s_a$ are real-analytic near $a=0$ (Lemma~\ref{lem:SJmax}(iv)); so, after strictly decreasing $a_1$, the system is uniquely solvable for
+$0\le a\le a_1$, $\lambda(a)$ is real-analytic there, $\lambda(0)=0$, and $|\lambda(a)|\le\Lambda a$ there, for some constant $\Lambda$. As $F_a$ is
+even, $N_a(-s)=-N_a(s)$, so $N_a=0$ on all of $\mathcal O_a$.
+
+\emph{Step 5: a uniform $C^1$ bound.} Put $\mathcal E_a=F_a-F_0$, i.e.
+\[
+\mathcal E_a=(C_a^p-(1+B)^p)|u|^p+\tfrac12\bigl(\Delta_a(v,w)-\Delta_a(u,v)\bigr)+k_a(v,w)-k_a(u,v)-\bigl(|u+av-Bw|^p-|u-Bw|^p\bigr).
+\]
+With $\norm{\cdot}_\infty$ the maximum norm on $\R^3$ there is $L$, depending on $p$, $B$ and $\Lambda$, with
+\begin{equation}\label{eq:Ea}
+|\mathcal E_a(\mathbf x)|\le La\norm{\mathbf x}_\infty^p,\qquad|\nabla\mathcal E_a(\mathbf x)|\le La\norm{\mathbf x}_\infty^{p-1}\qquad(\text{windows }\mathbf x=(u,v,w)\in\R^3,\ 0\le a<a_1).
+\end{equation}
+Indeed, $|C_a-(1+B)|\le a\norm{J}_p=a$, so $|C_a^p-(1+B)^p|\le p(1+B+a)^{p-1}a$ by the mean value theorem. By the mean value theorem, $\bigl||y+h|^p-|y|^p\bigr|\le p(|y|+|h|)^{p-1}|h|$ and (as
+$p>2$) $|\phi(y+h)-\phi(y)|\le(p-1)(|y|+|h|)^{p-2}|h|$; with $y=u-Bw$, $h=av$, $|y|\le(1+B)\norm{\mathbf x}_\infty$ and
+$|h|\le a\norm{\mathbf x}_\infty$, these bound $|u+av-Bw|^p-|u-Bw|^p$ and its gradient (whose remaining part, $ap\,\phi(u+av-Bw)$ in the
+$v$-direction, is at most $ap(1+B+a)^{p-1}\norm{\mathbf x}_\infty^{p-1}$); after we write
+$\Delta_a(s)=(C_a^p-(1+B)^p)|u|^p-\bigl(|(1+B)u+av|^p-|(1+B)u|^p\bigr)$, they also bound the terms with $\Delta_a$. The terms
+with $k_a$ are bounded because $|\lambda(a)|\le\Lambda a$.
+
+\emph{Step 6: $F_a\ge0$.} Since $F_a$ is homogeneous of degree $p$, it suffices to consider windows $\hat s+\nu e_3$ with
+$\norm{s}_2=1$ or $s=0$. If $s=0$, $F_a(0,0,w)=F_0(0,0,w)+\mathcal E_a(0,0,w)\ge
+\bigl(B(1+B)^{p-1}-B^p-La\bigr)|w|^p\ge0$ once $La\le B(1+B)^{p-1}-B^p$, a positive number as $1+B>B$. If $\norm{s}_2=1$ and $\mathbf x=\hat s+\nu e_3$, then
+$F_a(\mathbf x)=F_0(\mathbf x)+\mathcal E_a(\hat s)+\bigl(\mathcal E_a(\mathbf x)-\mathcal E_a(\hat s)\bigr)$ with $\mathcal E_a(\hat s)=F_a(\hat s)=\frac14\Sigma_a(s)$;
+along the segment from $\hat s$ to $\mathbf x$ the maximum norm is at most $1+|\nu|$, so \eqref{eq:Ea} and Lemma~\ref{lem:B0q} give
+\begin{equation}\label{eq:star}
+F_a(\mathbf x)\;\ge\;\tfrac14\Sigma_a(s)+\gamma_1(|u|+|\nu|)^{p-2}\nu^2-La(1+|\nu|)^{p-1}|\nu| .
+\end{equation}
+\emph{Case 1: $s$ at angular distance $\ge\rho$ from $\mathcal O_a$.} (This case contains $s=(0,\pm1)$ and $s=(\pm1,0)$, where $u=0$ or
+$v=0$ and $F_a$ need not be real-analytic; the argument uses only \eqref{eq:star}.) Let $\nu_1=\min\bigl(1,\delta/(2^{p+2}L)\bigr)$. For
+$|\nu|\le\nu_1$, \eqref{eq:star} and Lemma~\ref{lem:SJmax}(ii) give $F_a\ge a\delta/4-2^{p-1}La\nu_1\ge a\delta/8$. For $|\nu|\ge\nu_1$,
+$(|u|+|\nu|)^{p-2}\nu^2\ge|\nu|^p$ and $(1+|\nu|)^{p-1}\le(1+1/\nu_1)^{p-1}|\nu|^{p-1}$, so
+$F_a\ge|\nu|^p\bigl(\gamma_1-La(1+1/\nu_1)^{p-1}\bigr)\ge0$ for small $a$.
+
+\emph{Case 2: $s$ within angular distance $\rho$ of $\mathcal O_a$.} Write $r=r(s)$. As $\mathcal O_a$ lies within $\rho/2$ of $\mathcal O_0$, $s$
+lies within $3\rho/2<2\rho$ of $\mathcal O_0$, so for $|\nu|\le\nu_0$ the point $(s,\nu)$ is in $\mathcal U$, where all bases of
+all $p$-th powers in $F_a$ are at least $\kappa/2$ in absolute value (Step 3). Then $F_a$ is real-analytic in $(a,s,\nu)$ there, and by
+Taylor's formula in $\nu$,
+\[
+F_a(\hat s+\nu e_3)=\tfrac14\Sigma_a(s)+\nu N_a(s)+\nu^2q_a(s,\nu),\qquad q_a(s,\nu)=\int_0^1(1-\tau)\,\partial_\nu^2F_a(\hat s+\tau\nu e_3)\,d\tau .
+\]
+By Step 3, $\partial_\nu^2F_0\ge4q_*$ on $\mathcal U$; as $F_a$ is real-analytic in $(a,s,\nu)$ on the compact set $[0,a_1]\times\mathcal U$, there
+is $L_2$ with $|\partial_\nu^2(F_a-F_0)|\le L_2a$ there, so $q_a\ge q_*$ on $\mathcal U$ once $L_2a\le2q_*$. Since $N_0=N_0^0=0$ on all of $\Pi$ (Step~4, as $\lambda(0)=0$)
+and $N_a$ is real-analytic in $a$, the derivative of $N_a$ along the unit circle is $O(a)$ on the $2\rho$-arcs. As $N_a$ vanishes on
+$\mathcal O_a$, there is a constant $L_1$ with $|N_a(s)|\le L_1ar$. With Lemma~\ref{lem:SJmax}(iii),
+\[
+F_a\ \ge\ \tfrac14a\eta r^2-L_1ar|\nu|+q_*\nu^2\ \ge\ 0\qquad\text{once }(L_1a)^2\le a\eta q_* ,
+\]
+since then the discriminant $(L_1a)^2-4\cdot\frac14a\eta\cdot q_*$ of this quadratic form in $(r,|\nu|)$ is $\le0$. For
+$|\nu|\ge\nu_0$, \eqref{eq:star} with $\Sigma_a\ge0$, $(|u|+|\nu|)^{p-2}\nu^2\ge|\nu|^p$ and
+$(1+|\nu|)^{p-1}\le(1+1/\nu_0)^{p-1}|\nu|^{p-1}$ gives $F_a\ge|\nu|^p\bigl(\gamma_1-La(1+1/\nu_0)^{p-1}\bigr)\ge0$ for small $a$.
+
+\emph{Order of the constants.} The constants are chosen in this order: $\gamma_1$ (Lemma~\ref{lem:B0q});
+$\rho$, $m$, $\delta$, $\eta$ and $a_1$ (Lemma~\ref{lem:SJmax}); $\nu_0$, $\kappa$, $q_*$ (Step 3); $\Lambda$ (Step 4, after the last
+shrinking of $a_1$); $L$ (Step 5); $L_1$, $L_2$, $\nu_1$ (Step 6); finally, $a_0$ is the smallest of $a_1$ and the finitely many
+upper bounds on $a$ imposed in Step~6. For $0<a<a_0$, \eqref{eq:bellman} holds with $C=C_a$, and
+Lemma~\ref{lem:bellman} gives $\norm{P_a(S)}_p\le C_a=\norm{P_a(J)}_p$.
+
+\emph{The case $1<p<2$.} By Lemma~\ref{lem:dual} and the case $p'>2$,
+$\norm{P_a(S)}_p=\norm{P_a(S)}_{p'}=\norm{P_a(J)}_{p'}=\norm{P_a(J^{\mathsf t})}_p$ for $0\le a<a_0(p',B)$. Since
+$J^{\mathsf t}=-J=VJV$ with the isometry $V=\mathrm{diag}(1,-1)$ of $\ell^p_2$, $P_a(J^{\mathsf t})=VP_a(J)V$ has the norm of $P_a(J)$.
+\end{proof}
+
+\section{A scaled rotation by more than a right angle}\label{sec:TK}
+
+\begin{lemma}[a contraction $T_\varepsilon$ with $\norm{P_a(T_\varepsilon)}_p>\norm{P_a(J)}_p$]\label{lem:TK}
+Let $p>2$, $B>1$, $K_*=\tfrac12(J-D_*I)$ and $T_\varepsilon=\exp(\varepsilon K_*)J$. Then $\norm{T_\varepsilon}_p\le1$ for all
+$\varepsilon\ge0$, on both the real and the complex $\ell^p_2$, and there is $a_2>0$ such that for each $0<a<a_2$,
+$\norm{P_a(T_\varepsilon)}_p>\norm{P_a(J)}_p$ for all sufficiently small $\varepsilon>0$ (depending on $a$).
+\end{lemma}
+\begin{proof}
+\emph{The matrix $T_\varepsilon$ is a contraction.} For real $\xi$ and $\xi(\varepsilon)=\exp(\varepsilon K_*)\xi$,
+$\frac{d}{d\varepsilon}\norm{\xi(\varepsilon)}_p^p=p\langle\phi(\xi(\varepsilon)),K_*\xi(\varepsilon)\rangle=\tfrac p2\norm{\xi(\varepsilon)}_p^p\,
+(Q(\xi(\varepsilon))-D_*)\le0$. Hence $\exp(\varepsilon K_*)$, and so $T_\varepsilon=\exp(\varepsilon K_*)J$ ($J$ is an isometry), is a
+contraction of the real $\ell^p_2$, and by Lemma~\ref{lem:RC} also of the complex $\ell^p_2$. (As
+$\exp(\varepsilon K_*)=e^{-\varepsilon D_*/2}R_{\varepsilon/2}$, $T_\varepsilon=e^{-\varepsilon D_*/2}R_{\pi/2+\varepsilon/2}$.)
+
+\emph{Choice of test vector.} By Lemma~\ref{lem:SJmax}(i), (iv), for $0<a<a_1$ the real maximisers of $\norm{P_a(J)\xi}_p/\norm{\xi}_p$
+are exactly the nonzero real multiples of $s_a$ and $Js_a$, with $s_a$ real-analytic in $a$; we take $\xi_a=s_a/(s_a)_1$, so
+$\xi_a=\xi_0+a\dot\xi+o(a)$ with $\xi_0=(1,t_*)$ and $\dot\xi=\frac{d}{da}\xi_a|_{a=0}$. Put $y_a=P_a(J)\xi_a$.
+
+\emph{Derivative in $\varepsilon$.} Recall $P_a(T_\varepsilon)=I+aT_\varepsilon-BT_\varepsilon^2$ and $T_0=J$. Since
+$\frac{d}{d\varepsilon}T_\varepsilon|_0=K_*J$ and
+$\frac{d}{d\varepsilon}T_\varepsilon^2|_0=K_*J^2+JK_*J=-K_*+JK_*J$,
+\[
+\tfrac{d}{d\varepsilon}\norm{P_a(T_\varepsilon)\xi_a}_p^p\Big|_{\varepsilon=0}=p\,\Gamma(a),\qquad
+\Gamma(a)=\bigl\langle\phi(y_a),M_a\xi_a\bigr\rangle,\quad M_a=aK_*J+B(K_*-JK_*J).
+\]
+Since $J^2=-I$, $K_*J=-\frac12(I+D_*J)$ and $K_*-JK_*J=J-D_*I$. At $a=0$, $y_0=(1+B)\xi_0$ and
+$\Gamma(0)=(1+B)^{p-1}B\norm{\xi_0}_p^p\,(Q(\xi_0)-D_*)=0$. Differentiating $\Gamma(a)=\langle\phi(y_a),M_a\xi_a\rangle$ at $a=0$,
+with $\frac{d}{da}y_a|_0=(1+B)\dot\xi+J\xi_0$, $d\phi(y)=(p-1)|y|^{p-2}dy$, $\frac{d}{da}M_a=K_*J$ and $M_0=B(J-D_*I)$, gives
+\begin{align*}
+\Gamma'(0)&=(p-1)(1+B)^{p-2}B\bigl\langle|\xi_0|^{p-2}\bigl((1+B)\dot\xi+J\xi_0\bigr),(J-D_*I)\xi_0\bigr\rangle\\
+&\quad+(1+B)^{p-1}\langle\phi(\xi_0),K_*J\xi_0\rangle+(1+B)^{p-1}B\langle\phi(\xi_0),(J-D_*I)\dot\xi\rangle .
+\end{align*}
+The two terms containing $\dot\xi$ add up to $(1+B)^{p-1}B$ times the derivative at $\xi_0$, in the direction $\dot\xi$, of
+$\Psi(\xi)=\langle\phi(\xi),(J-D_*I)\xi\rangle=\norm{\xi}_p^p(Q(\xi)-D_*)$. As $\Psi\le0$ and $\Psi(\xi_0)=0$, $\xi_0$ is a
+maximum of $\Psi$, so this derivative is $0$. To evaluate
+the remaining terms, put $t=t_*$. Then $\norm{\xi_0}_p^p=1+t^p$, $\langle\phi(\xi_0),J\xi_0\rangle=D_*(1+t^p)$, and
+\[
+E_*:=\langle|\xi_0|^{p-2}J\xi_0,(J-D_*I)\xi_0\rangle=t^2+t^{p-2}-D_*(t-t^{p-1})=\frac{t^{p-2}(1+t^2)^2}{1+t^p};
+\]
+the last equality follows from $D_*=(t-t^{p-1})/(1+t^p)$ and the identity $(t^2+t^{p-2})(1+t^p)-(t-t^{p-1})^2=t^{p-2}(1+t^2)^2$,
+valid for every $t>0$. Using $K_*J=-\frac12(I+D_*J)$, the remaining terms are
+$(p-1)(1+B)^{p-2}BE_*-\frac12(1+B)^{p-1}\bigl(\norm{\xi_0}_p^p+D_*\langle\phi(\xi_0),J\xi_0\rangle\bigr)$, that is
+\[
+\Gamma'(0)=(1+B)^{p-2}\Bigl[-\tfrac12(1+B)(1+t^p)(1+D_*^2)+(p-1)BE_*\Bigr].
+\]
+By \eqref{eq:ST}, $(1+t^p)^2(1+D_*^2)=(1+t^p)^2+(t-t^{p-1})^2=(1+t^2)(1+t^{2p-2})=(p-1)t^{p-2}(1+t^2)^2$, that is
+$(1+t^p)(1+D_*^2)=(p-1)E_*$. Therefore
+\[
+\Gamma(a)=a\,(1+B)^{p-2}(p-1)E_*\,\frac{B-1}{2}+o(a),
+\]
+which is positive for $0<a<a_2$, for some $a_2\in(0,a_1]$, when $B>1$. For such $a$, $p\,\Gamma(a)$ is positive, so for all
+small $\varepsilon>0$, $\norm{P_a(T_\varepsilon)}_p\ge\norm{P_a(T_\varepsilon)\xi_a}_p/\norm{\xi_a}_p>\norm{P_a(J)\xi_a}_p/\norm{\xi_a}_p
+=\norm{P_a(J)}_p$.
+\end{proof}
+
+\section{Proofs of Theorems A and B}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $p>2$ and $B>1$. For $0<a<\min(a_0,a_2)$, Lemma~\ref{lem:TK} gives a contraction $T_\varepsilon$ of $\ell^p_2$ with
+$\norm{P_a(T_\varepsilon)}_p>\norm{P_a(J)}_p$, and Theorem~\ref{thm:SJ} gives $\norm{P_a(J)}_p\ge\norm{P_a(S)}_p$. Since $\ell^p_2$ is
+an $L^p$ space, this contradicts \eqref{eq:matsaev}. This holds for real and for complex scalars alike: $T_\varepsilon$ is a
+contraction of both spaces (Lemma~\ref{lem:TK}), and the real operators $P_a(T_\varepsilon)$, $P_a(J)$ and $P_a(S)$ have the
+same norms on the real and on the complex spaces (Lemma~\ref{lem:RC}). For $1<p<2$, apply this at $p'>2$ and use Lemma~\ref{lem:dual}:
+$T_\varepsilon^{\mathsf t}$ is a contraction of $\ell^p_2$ and
+$\norm{P_a(T_\varepsilon^{\mathsf t})}_p=\norm{P_a(T_\varepsilon)}_{p'}>\norm{P_a(S)}_{p'}=\norm{P_a(S)}_p$. Finally, if $T$ is any
+of these contractions, $T\oplus0$ is a contraction of $\ell^p_2\oplus_p\ell^p=\ell^p$ with
+$P_a(T\oplus0)=P_a(T)\oplus I$, hence $\norm{P_a(T\oplus0)}_p=\max(\norm{P_a(T)}_p,1)\ge\norm{P_a(T)}_p$, so
+\eqref{eq:matsaev} also fails on $\ell^p$ itself.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+If $c_0=c_2=0$, then $P(z)=c_1z$, and $\norm{P(T)}_p\le|c_1|=\norm{P(S)}_p$ because $S$ is an isometry. Otherwise choose $\zeta\in\C$ with $|\zeta|=1$ and
+$\zeta^2=-c_2/c_0$; then
+$P(z)=c_0\widetilde P(\zeta z)$ with $\widetilde P(z)=1+\alpha z-z^2$, $\alpha=c_1/(c_0\zeta)\in\C$. Since $\zeta T$ is a contraction
+and $\zeta S=USU^{-1}$ with the isometry $(Ux)_n=\zeta^nx_n$ (as in the Background), it suffices to treat $\widetilde P$: if
+$\norm{\widetilde P(T')}_p\le\norm{\widetilde P(S)}_p$ for every contraction $T'$, then
+$\norm{P(T)}_p=|c_0|\norm{\widetilde P(\zeta T)}_p\le|c_0|\norm{\widetilde P(S)}_p=|c_0|\norm{U\widetilde P(S)U^{-1}}_p
+=|c_0|\norm{\widetilde P(\zeta S)}_p=\norm{P(S)}_p$. For a contraction $T$ on
+$L^p=L^p(\Omega,\mathfrak m)$ and $x\in L^p$,
+\[
+\widetilde P(T)x=\tfrac12\bigl[(2x+\alpha Tx)+T(\alpha x-2Tx)\bigr].
+\]
+By convexity of $|\cdot|^p$ (pointwise) and $\norm{T}_p\le1$,
+\begin{align*}
+\norm{\widetilde P(T)x}_p^p&\le\tfrac12\norm{2x+\alpha Tx}_p^p+\tfrac12\norm{\alpha x-2Tx}_p^p
+=\tfrac12\int_\Omega\norm{M(x(\omega),Tx(\omega))}_p^p\,d\mathfrak m(\omega)\\
+&\le\tfrac12\norm{M}_p^p\bigl(\norm{x}_p^p+\norm{Tx}_p^p\bigr)\le\norm{M}_p^p\norm{x}_p^p,
+\end{align*}
+where $M=\begin{pmatrix}2&\alpha\\ \alpha&-2\end{pmatrix}$ acts pointwise on $(x,Tx)$. As
+$M=V\widetilde P(J)$ with $V=\mathrm{diag}(1,-1)$, $\norm{M}_p=\norm{\widetilde P(J)}_p\le\norm{\widetilde P(S)}_p$ by Lemma~\ref{lem:J}.
+(For $p=\infty$, replace each average of $p$-th powers by a maximum and the integral by an essential supremum.)
+\end{proof}
+
+\begin{corollary}[exact norms for $|c_0|=|c_2|$]\label{cor:exactB}
+Let $P(z)=c_0+c_1z+c_2z^2$ with $|c_0|=|c_2|>0$, and let $\zeta\in\C$ satisfy $|\zeta|=1$ and $\zeta^2=-c_2/c_0$. For
+$1\le p\le\infty$, $\norm{P(S)}_p=\norm{P(\bar\zeta J)}_p=\max_{|\mu|=1}\norm{P(\mu J)}_p$.
+\end{corollary}
+\begin{proof}
+With $P(z)=c_0\widetilde P(\zeta z)$ as in the proof of Theorem~\ref{thm:B}, $\norm{P(S)}_p=|c_0|\norm{\widetilde P(S)}_p$. The
+proof of Theorem~\ref{thm:B} with $T=S$ gives $\norm{\widetilde P(S)}_p\le\norm{\widetilde P(J)}_p$, and Lemma~\ref{lem:J} gives
+equality; here $c_0\widetilde P(J)=P(\bar\zeta J)$. For every $|\mu|=1$, Lemma~\ref{lem:J}
+applied to $z\mapsto P(\mu z)$ gives $\norm{P(\mu J)}_p\le\norm{P(\mu S)}_p=\norm{P(S)}_p$. (The factor $\bar\zeta$ cannot be
+omitted: for $P(z)=1+z^2$, $P(J)=0$, while, with $\zeta=i$, $\norm{P(S)}_p=\norm{P(-iJ)}_p=\norm{2I}_p=2$.)
+\end{proof}
+
+\begin{remark}[Theorem~\ref{thm:B} is not the trivial bound]\label{rem:triv}
+Theorem~\ref{thm:B} does not reduce to the trivial bound $\norm{P(T)}_p\le\sum|c_k|$: for $\widetilde P(z)=1+\alpha z-z^2$
+with real $\alpha\ne0$ ($\zeta=1$ in Corollary~\ref{cor:exactB}) and $1<p<\infty$, Corollary~\ref{cor:exactB} gives $\norm{\widetilde P(S)}_p=\norm{2I+\alpha J}_p<2+|\alpha|=\sum|c_k|$ (consistent with
+\cite[Prop.~6.1]{Ar13}). Indeed, by strict convexity of $\ell^p_2$, $\norm{2\xi+\alpha J\xi}_p=2\norm{\xi}_p+|\alpha|\norm{J\xi}_p$ for
+a real $\xi\ne0$ would make $J\xi$ a real multiple of $\xi$, impossible as $J^2=-I$; so the maximum of $\norm{(2I+\alpha J)\xi}_p$ over the compact real unit sphere is
+$<2+|\alpha|$, and Lemma~\ref{lem:RC} gives the same on the complex $\ell^p_2$.
+\end{remark}
+
+\subsection*{Acknowledgements}
+The author thanks S.~K.~Ray for correspondence about this work.\footnote{When the author sent S.~K.~Ray a preprint of this paper on
+28~October~2026, he replied that he had arrived at the result independently, by a somewhat different approach.}
+
+This work was done overwhelmingly by AI models and supervised by the
+author. The models were Anthropic's Claude and OpenAI's ChatGPT. The
+author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AS77} M. A. Akcoglu and L. Sucheston, Dilations of positive contractions on $L_p$ spaces, Canad. Math. Bull. 20 (1977),
+  285--292.
+\bibitem{Ar13} C. Arhancet, On Matsaev's conjecture for contractions on noncommutative $L^p$-spaces, J. Operator Theory 69 (2013),
+  387--421 (arXiv:1009.1292).
+\bibitem{CRW78} R. R. Coifman, R. Rochberg and G. Weiss, Applications of transference: the $L^p$ version of von Neumann's inequality
+  and the Littlewood--Paley--Stein theory, in: Linear Spaces and Approximation (Oberwolfach 1977), P.~L. Butzer and
+  B. Sz.-Nagy (eds.), Internat. Ser. Numer. Math. 40, Birkh\"auser, Basel, 1978, 53--67.
+\bibitem{Dr11} S. W. Drury, A counterexample to a conjecture of Matsaev, Linear Algebra Appl. 435 (2011), 323--329.
+\bibitem{Fa15} S. Fackler, Regularity properties of sectorial operators: counterexamples and open problems, in: Operator Semigroups
+  Meet Complex Analysis, Harmonic Analysis and Mathematical Physics, W. Arendt, R. Chill and Y. Tomilov (eds.), Operator Theory:
+  Advances and Applications 250, Birkh\"auser, Cham, 2015, 171--197 (arXiv:1407.1142).
+\bibitem{G} D. Goel, The Matsaev (1971) conjecture is false for every $p\neq2$, and other miscellanea, Zenodo (2026),
+  \href{https://doi.org/10.5281/zenodo.23691816}{doi:10.5281/zenodo.23691816}
+\bibitem{HK05} O. Holtz and M. Karow, Real and complex operator norms, preprint (2005), arXiv:math/0512608.
+\bibitem{MZ39} J. Marcinkiewicz and A. Zygmund, Quelques in\'egalit\'es pour les op\'erations lin\'eaires, Fund. Math. 32 (1939),
+  115--121.
+\bibitem{Ni74} N. K. Nikol'skii, Five problems about invariant subspaces, Zap. Nauchn. Sem. LOMI 23 (1971), 115--127 (Russian); English: Five
+  problems on invariant subspaces, J. Soviet Math. 2 (1974), 441--450.
+\bibitem{Pe76} V. V. Peller, An analogue of J. von Neumann's inequality for the space $L_p$, Dokl. Akad. Nauk SSSR 231 (1976),
+  539--542 (Russian).
+\bibitem{Pe78} V. V. Peller, Approximations by isometries and V. I. Matsaev's hypothesis for absolute contractions of the space
+  $L^p$, Funktsional. Anal. i Prilozhen. 12 (1978), 38--50 (Russian); English: Funct. Anal. Appl. 12 (1978), 29--38.
+\bibitem{Pe81} V. V. Peller, An analogue of an inequality of J. von Neumann, isometric dilation of contractions, and approximation by
+  isometries in spaces of measurable functions, Trudy Mat. Inst. Steklov. 155 (1981), 103--150 (Russian); English: Proc. Steklov Inst.
+  Math. (1983), no.~1, 101--145.
+\bibitem{Ra20} S. K. Ray, On multivariate Matsaev's conjecture, Complex Anal. Oper. Theory 14 (2020), Paper No. 42
+  (arXiv:1703.00733).
+\end{thebibliography}
+
+\end{document}
