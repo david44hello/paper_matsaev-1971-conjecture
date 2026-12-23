@@ -1,11 +1,12 @@
-# The Matsaev (1971) conjecture is false for every p ≠ 2
+# The Matsaev (1971) conjecture fully settled: false for every p ≠ 2
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v4  
+**Version:** v5  
 **Permanent record:** https://mathpreprints.org/CFUSL.LAJYT  
 **Preprint (Zenodo, latest version):** [https://doi.org/10.5281/zenodo.23691821](https://doi.org/10.5281/zenodo.23691821)  
-**Preprint (Zenodo, v3):** [https://doi.org/10.5281/zenodo.25462907](https://doi.org/10.5281/zenodo.25462907)  
+**Preprint (Zenodo, v5):** [https://doi.org/10.5281/zenodo.25554002](https://doi.org/10.5281/zenodo.25554002)  
 **Preprint (Zenodo, v4):** [https://doi.org/10.5281/zenodo.25532738](https://doi.org/10.5281/zenodo.25532738)  
+**Preprint (Zenodo, v3):** [https://doi.org/10.5281/zenodo.25462907](https://doi.org/10.5281/zenodo.25462907)  
 **Prior Zenodo Editions:** [v2.30](https://doi.org/10.5281/zenodo.24290031) · [v2.20](https://doi.org/10.5281/zenodo.24115115) · [v2.10](https://doi.org/10.5281/zenodo.24114983) · [v2.00](https://doi.org/10.5281/zenodo.23691822) · **Hexagon:** [https://hexagonmath.org/2611.00547](https://hexagonmath.org/2611.00547)  
 **Expanded Version (with further results):** [https://doi.org/10.5281/zenodo.23691816](https://doi.org/10.5281/zenodo.23691816)  
 **Lean 4 Formalization (76 declarations, tag `matsaev-1971-conjecture-v2.00`):** [https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean](https://github.com/david44hello/papers_supporting_materials/tree/matsaev-1971-conjecture-v2.00/matsaev-1971-conjecture/lean)  
@@ -15,7 +16,7 @@
 
 ## Summary
 
-The Matsaev (1971) conjecture asserts that for 1 < p < ∞, every contraction T on an L^p space and every polynomial P satisfy ||P(T)|| <= ||P(S)||, where S is the right shift on l^p(N); for p = 2 this is von Neumann's inequality. Drury (2011) disproved it for p = 4, and hence by duality for p = 4/3, with a computer-assisted example. We prove that the conjecture fails for every p in (1, ∞) \ {2}, even with T a real 2x2 matrix and P a real quadratic polynomial, using an explicit Bellman function for p > 2 and duality for 1 < p < 2. In the other direction, the conjecture holds for every quadratic polynomial whose constant and leading coefficients have equal modulus.
+Von Neumann's inequality says that ||P(T)|| <= ||P(S)|| for every contraction T on a Hilbert space and every polynomial P, where S is the shift on l^2. Matsaev (1971) conjectured that the same bound holds on L^p spaces, 1 < p < ∞, with the shift on l^p. Drury (2011) disproved the conjecture for p = 4 (and hence, by duality, for p = 4/3) with a computer-assisted example. We prove that it is false for every p ≠ 2, and this settles it for all exponents. In our counterexamples, P is a real quadratic and T is a rotation of the plane by slightly more than a right angle, scaled down to a contraction. At the heart of the argument, we prove that for these P the norm of P(S) equals the norm of P(J), where J is the rotation by a right angle. The proof uses a Bellman function, which reduces an inequality for infinite sequences to one for three consecutive terms. In the positive direction, we prove Matsaev's inequality for every quadratic whose constant and leading coefficients have equal modulus.
 
 ## Lean 4 Verification
 
@@ -23,8 +24,8 @@ Lean 4 source: https://github.com/david44hello/papers_supporting_materials/tree/
 
 ## Contents
 
-- `paper/Goel_Matsaev_1971_conjecture_is_false_v4.pdf` — Focused preprint (v4, 13 pages).
-- `paper/Goel_Matsaev_1971_conjecture_is_false_v4.tex` and `paper/fig_matsaev_*.tex` — Complete LaTeX source and TikZ figures.
+- `paper/Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf` — Focused preprint (v5, 14 pages).
+- `paper/Goel_Matsaev_1971_conjecture_fully_settled_v5.tex` and `paper/fig_matsaev_*.tex` — Complete LaTeX source and TikZ figures.
 - `lean/` — Unconditional Lean 4 formalization packaged for Palomar (unchanged from tag `v2.01`; see `lean/README.md` for verification instructions). The original 76-declaration v2.00 proof release cited in the paper is preserved unchanged in `david44hello/papers_supporting_materials` at tag `matsaev-1971-conjecture-v2.00`.
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
 
