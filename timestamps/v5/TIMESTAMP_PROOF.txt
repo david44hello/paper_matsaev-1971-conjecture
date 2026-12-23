@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 05:59:24 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 620603582d0afb4183e5c9dbae7493dab7d5238e5f8ac1eee93599ada0b8beb2
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 05:59:22 UTC (signed by DigiCert, serial 0x91A7660247AC159A1A064E42ED01AC37; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 05:59 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981282 at 2026-12-23 07:00:14 UTC (block hash 000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 620603582d0afb4183e5c9dbae7493dab7d5238e5f8ac1eee93599ada0b8beb2) at 2026-12-23 05:59:22 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf.tsr certifies Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf (SHA-256 b5fcd184269a681701a240c3657c98fbd2fd40ed339ca9d1b4e92e1d039a0123) at 2026-12-23 05:59:22 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 620603582d0afb4183e5c9dbae7493dab7d5238e5f8ac1eee93599ada0b8beb2) — Pending Bitcoin confirmation — submitted 2026-12-23 05:59 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf.ots certifies Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf (SHA-256 b5fcd184269a681701a240c3657c98fbd2fd40ed339ca9d1b4e92e1d039a0123) — Pending Bitcoin confirmation — submitted 2026-12-23 05:59 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 620603582d0afb4183e5c9dbae7493dab7d5238e5f8ac1eee93599ada0b8beb2) — Confirmed in Bitcoin block #981282 at 2026-12-23 07:00:14 UTC (block 000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590).
+- OpenTimestamps (.ots): Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf.ots certifies Goel_Matsaev_1971_conjecture_fully_settled_v5.pdf (SHA-256 b5fcd184269a681701a240c3657c98fbd2fd40ed339ca9d1b4e92e1d039a0123) — Confirmed in Bitcoin block #981282 at 2026-12-23 07:00:14 UTC (block 000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
